@@ -1,0 +1,15 @@
+<form class="panel" (ngSubmit)="save()">
+  <div class="open-row"><strong>رستوران باز است</strong><label class="toggle"><input type="checkbox" name="open" [(ngModel)]="draft.open" aria-label="رستوران باز است"><span></span></label></div>
+  <div class="restaurant-grid">
+    <div class="fields">
+      <label class="field">نام رستوران <input name="name" [(ngModel)]="draft.name" required></label>
+      <label class="field">شماره تماس <input name="phone" [(ngModel)]="draft.phone" required></label>
+      <label class="field">آدرس کامل <textarea name="address" [(ngModel)]="draft.address" required></textarea></label>
+    </div>
+    <div class="logo-area"><div class="logo-text"><strong>لوگوی رستوران</strong><p class="hint">آپلود یا تغییر لوگو<br> (فرمت‌های رایج تصویر)</p></div><div class="logo-preview"><img [src]="draft.logo" alt="لوگوی رستوران"><label class="upload" title="تغییر لوگو">📷<input type="file" accept="image/*" (change)="selectLogo($event)" aria-label="انتخاب لوگو"></label></div></div>
+  </div>
+  <label class="field description">توضیحات کوتاه<textarea name="description" [(ngModel)]="draft.description"></textarea></label>
+  @if (error) { <p class="error" role="alert">{{ error }}</p> }
+  @if (message) { <p class="message" role="status">{{ message }}</p> }
+  <div class="actions"><button class="primary" type="submit">ذخیره تغییرات</button><button class="secondary" type="button" (click)="reset()">انصراف</button></div>
+</form>

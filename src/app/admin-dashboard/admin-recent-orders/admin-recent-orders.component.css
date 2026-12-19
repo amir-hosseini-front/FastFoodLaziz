@@ -1,0 +1,23 @@
+.icon-definitions{position:absolute;width:0;height:0;overflow:hidden}
+.icon{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dashboard{max-width:1500px;padding:30px 32px}
+.stat-heading .icon{color:#fb6a14}
+.green .stat-heading .icon{color:#43ae57}
+.panel{background:#fff;border:1px solid #ededed;border-radius:14px;box-shadow:0 2px 5px #0000000c}
+.panel-title{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:800;margin:0}
+.panel-title .icon{color:#f86c19}
+.orders-panel{overflow:hidden}
+.orders-heading{display:flex;justify-content:space-between;align-items:center;padding:16px 20px}
+.orders-caption{font-size:12px;color:#aaa}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:center;font-size:13px}
+thead{background:#f6f6f6;color:#777}
+th{font-weight:600;padding:10px}
+td{padding:11px 8px;border-bottom:1px solid #f1f1f1}
+tr:last-child td{border:0}
+.order-number{font-weight:800}
+.status{display:inline-block;border-radius:6px;padding:3px 9px;font-size:11px;font-weight:700;white-space:nowrap}
+.mobile-header,.mobile-navigation,.mobile-orders{display:none}
+@media(max-width:1100px){.dashboard{padding:25px 22px}}
+@media(max-width:767px){.dashboard{padding:18px 16px 85px}.stat-heading .icon{width:21px;height:21px}.panel-title{font-size:15px}.orders-heading{padding:14px}.orders-caption,.table-wrap{display:none}.mobile-orders{display:block}.mobile-order{display:flex;align-items:center;justify-content:space-between;padding:11px 15px;border-top:1px solid #f1f1f1;font-size:12px}.mobile-order div{display:grid;gap:4px}.mobile-order div:last-child{text-align:left;justify-items:end}.mobile-order div>span:not(.status){font-size:10px;color:#999}.mobile-navigation .icon{width:20px;height:20px}}
+

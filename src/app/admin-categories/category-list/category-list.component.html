@@ -1,0 +1,7 @@
+<div class="table-card">
+  <table><thead><tr><th>نام دسته‌بندی</th><th>توضیحات</th><th>تعداد محصولات</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+    <tbody>@for (category of categories; track category.identifier) {
+      <tr><td><div class="category-name"><div class="thumbnail">@if (category.image) { <img [src]="category.image" [alt]="category.title"> } @else { <span>{{ category.emoji }}</span> }</div><strong>{{ category.title }}</strong></div></td><td class="description">{{ category.description || '—' }}</td><td>{{ category.productCount.toLocaleString('fa-IR') }}</td><td><span class="status" [class.inactive]="!category.active">● {{ category.active ? 'فعال' : 'غیرفعال' }}</span></td><td><div class="actions"><button type="button" class="edit" (click)="edit.emit(category)" [attr.aria-label]="'ویرایش ' + category.title">✎</button><button type="button" class="delete" (click)="remove.emit(category)" [attr.aria-label]="'حذف ' + category.title">♲</button></div></td></tr>
+    } @empty { <tr><td colspan="5" class="empty">دسته‌بندی‌ای پیدا نشد.</td></tr> }</tbody>
+  </table>
+</div>

@@ -1,0 +1,2 @@
+<nav class="mobile-navigation" aria-label="منوی مدیریت موبایل">@for (item of [navigation[0], navigation[2], navigation[3], navigation[8]]; track item.title; let first = $first) {<div [class.active]="first"><svg class="icon"><use [attr.href]="'#' + item.icon"/></svg><span>{{ item.title }}</span></div>}<button type="button" (click)="menuToggle.emit()"><span>•••</span><span>بیشتر</span></button></nav>
+

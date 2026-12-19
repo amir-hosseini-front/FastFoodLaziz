@@ -1,0 +1,29 @@
+<div class="app-shell" [class.home-shell]="page === 'home'" [class.has-home-cart]="page === 'home' && menu.totalCount > 0" dir="rtl">
+  @if (page === 'home') {
+    <app-home-header />
+    <main class="home-content">
+      <app-home-hero />
+      <label class="search home-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 4.5 4.5"/></svg><input aria-label="جستجوی غذا" placeholder="جستجوی غذا در لذیذ..." [value]="searchTerm" (input)="updateSearch($event)"></label>
+      <app-home-categories [categories]="categories" [selectedCategory]="selectedCategory" (categorySelected)="selectCategory($event)" />
+      <div class="section-heading popular-heading"><h2><span aria-hidden="true">🔥</span> غذاهای لذیذ</h2></div>
+      <div class="product-list">@for (product of visibleProducts; track product.identifier) { <app-home-product-card [product]="product" [quantity]="menu.quantity(product.identifier)" (add)="menu.changeQuantity(product.identifier, 1)" (remove)="menu.changeQuantity(product.identifier, -1)" /> } @empty { <div class="home-empty"><span aria-hidden="true">🍽️</span><strong>غذایی پیدا نشد</strong><p>دسته‌بندی یا عبارت جستجو را تغییر بده.</p></div> }</div>
+    </main>
+    <app-home-navigation [count]="menu.totalCount" [total]="menu.totalPrice" (openCart)="continueOrder()" />
+  } @else {
+    <header class="page-header"><a class="back" [routerLink]="page === 'menu' ? '/' : '/menu'" aria-label="بازگشت">→</a><h1>{{ page === 'menu' ? 'منوی خوشمزه‌ها' : 'انتخاب سالاد و نوشیدنی' }}</h1><span class="cart-icon">🛒<b>{{ formatPrice(menu.totalCount) }}</b></span></header>
+    @if (page === 'menu') {
+      <p class="page-subtitle">غذای مورد علاقه‌ات رو انتخاب کن</p>
+      <label class="search menu-search"><span>⌕</span><input placeholder="جستجوی غذا ..." [value]="searchTerm" (input)="updateSearch($event)"></label>
+      <div class="category-tabs"><button [class.selected]="selectedCategory === 'all'" (click)="selectCategory('all')"><span>▦</span>همه</button>@for (category of categories; track category.identifier) { <button [class.selected]="selectedCategory === category.identifier" (click)="selectCategory(category.identifier)"><span>{{ category.image }}</span>{{ category.title }}</button> }</div>
+      <div class="list-heading"><h2>{{ selectedCategory === 'all' ? 'همه غذاها' : 'غذاهای خوشمزه' }}</h2><span>تازه و لذیذ ✨</span></div>
+    } @else { <p class="page-subtitle extra-subtitle">محصولات دلخواهت رو با تعداد موردنظر انتخاب کن.</p><div class="accent-line"></div> }
+    <main class="product-list page-products" [class.extras]="page === 'extras'">@for (product of visibleProducts; track product.identifier) { <ng-container *ngTemplateOutlet="productCard; context: { $implicit: product }" /> } @empty { <p class="empty">محصولی پیدا نشد.</p> }</main>
+    <div class="checkout-bar"><div class="checkout-total"><small>{{ page === 'menu' ? formatPrice(menu.totalCount) + ' آیتم در سبد' : 'جمع کل سبد خرید' }}</small><strong>{{ formatPrice(menu.totalPrice) }} <span>تومان</span></strong></div>@if (page === 'menu') { <a class="checkout-button" routerLink="/extras">تأیید و انتخاب مخلفات <span>←</span></a> } @else { <button class="checkout-button" (click)="continueOrder()">تأیید و ادامه سفارش <span>←</span></button> }</div>
+  }
+</div>
+<ng-template #productCard let-product>
+  <article class="product-card">
+    <div class="product-image">@if (product.imageUrl) { <img [src]="product.imageUrl" alt=""> } @else if (product.category === 'burger') { <img src="food-burger.png" alt=""> }<span>{{ product.image }}</span></div>
+    <div class="product-details"><div class="product-top"><h3>{{ product.title }}</h3></div><p>{{ product.description }}</p><strong class="price">{{ formatPrice(product.price) }} <small>تومان</small></strong><div class="product-actions"><div class="stepper"><button (click)="menu.changeQuantity(product.identifier, 1)" [attr.aria-label]="'اضافه کردن ' + product.title">+</button><span>{{ formatPrice(menu.quantity(product.identifier)) }}</span><button (click)="menu.changeQuantity(product.identifier, -1)" [attr.aria-label]="'کم کردن ' + product.title">−</button></div></div></div>
+  </article>
+</ng-template>

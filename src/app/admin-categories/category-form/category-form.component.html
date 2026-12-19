@@ -1,0 +1,24 @@
+<div class="overlay" (click)="closeForm.emit()"></div>
+<section class="drawer" role="dialog" aria-modal="true" aria-labelledby="category-form-title" dir="rtl">
+  <div class="handle"></div>
+  <header><h2 id="category-form-title">{{ editing ? 'ویرایش دسته‌بندی' : 'افزودن دسته‌بندی' }}</h2><button type="button" class="close" aria-label="بستن" (click)="closeForm.emit()">×</button></header>
+  <form (ngSubmit)="submit()" #categoryForm="ngForm">
+    <div class="fields">
+      <label for="category-title">نام دسته‌بندی <span class="required">*</span></label>
+      <input id="category-title" name="title" [(ngModel)]="draft.title" required placeholder="مثلاً برگرها">
+      <label for="category-description">توضیحات <span class="optional">(اختیاری)</span></label>
+      <textarea id="category-description" name="description" [(ngModel)]="draft.description" placeholder="توضیح کوتاهی درباره این دسته‌بندی بنویسید..."></textarea>
+      <label for="category-group">محل نمایش در منوی مشتری</label>
+      <select id="category-group" name="group" [(ngModel)]="draft.group"><option value="main">غذاهای اصلی</option><option value="extra">مخلفات و نوشیدنی</option></select>
+      <label>تصویر یا آیکن دسته‌بندی</label>
+      <label class="upload" for="category-image">
+        @if (draft.image) { <img [src]="draft.image" alt="تصویر انتخاب‌شده"> } @else { <span class="upload-icon">▧<b>+</b></span> }
+        <strong>انتخاب تصویر</strong><small>برای انتخاب، روی این قسمت بزنید</small>
+      </label>
+      <input class="file-input" id="category-image" type="file" accept="image/*" (change)="selectImage($event)">
+      @if (imageError) { <p class="error">{{ imageError }}</p> }
+      <div class="status-row"><div><strong>وضعیت</strong><span>{{ draft.active ? 'فعال' : 'غیرفعال' }}</span></div><label class="switch"><input type="checkbox" name="active" [(ngModel)]="draft.active" aria-label="وضعیت دسته‌بندی"><span></span></label></div>
+    </div>
+    <footer><button class="save" type="submit" [disabled]="categoryForm.invalid || !draft.title.trim()">▣ &nbsp; ذخیره</button><button class="cancel" type="button" (click)="closeForm.emit()">انصراف</button></footer>
+  </form>
+</section>

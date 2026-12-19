@@ -1,0 +1,11 @@
+<form class="panel" (ngSubmit)="save()">
+  <h2>🛵 سفارش و ارسال</h2><p class="subtitle">روش‌های دریافت سفارش و ارسال را برای رستوران خود تنظیم کنید.</p>
+  <div class="order-box"><h3>روش‌های ارائه سفارش</h3><div class="methods">
+    <div class="method"><div><strong>🪑 حضوری</strong><p class="hint">دریافت سفارش در رستوران</p></div><label class="toggle"><input type="checkbox" name="dineIn" [(ngModel)]="draft.dineIn" aria-label="سفارش حضوری"><span></span></label></div>
+    <div class="method"><div><strong>♧ بیرون‌بر</strong><p class="hint">دریافت و تحویل برای بیرون‌بر</p></div><label class="toggle"><input type="checkbox" name="takeaway" [(ngModel)]="draft.takeaway" aria-label="سفارش بیرون‌بر"><span></span></label></div>
+    <div class="method"><div><strong>🛵 ارسال</strong><p class="hint">ارسال سفارش به آدرس مشتری</p></div><label class="toggle"><input type="checkbox" name="delivery" [(ngModel)]="draft.delivery" aria-label="ارسال سفارش"><span></span></label></div>
+  </div><div class="amounts"><label class="field">هزینه ارسال (تومان)<input type="number" min="0" name="deliveryFee" [(ngModel)]="draft.deliveryFee" required></label><label class="field">حداقل مبلغ سفارش (تومان)<input type="number" min="0" name="minimumOrder" [(ngModel)]="draft.minimumOrder" required></label><label class="field">زمان تقریبی آماده‌سازی (دقیقه)<input type="number" min="1" name="preparationMinutes" [(ngModel)]="draft.preparationMinutes" required></label></div></div>
+  <p class="hint">این تنظیمات نمونه‌اند و هنوز بر ثبت سفارش اعمال نمی‌شوند.</p>
+  @if (error) { <p class="error" role="alert">{{ error }}</p> } @if (message) { <p class="message" role="status">{{ message }}</p> }
+  <div class="actions"><button class="primary" type="submit">ذخیره تغییرات</button></div>
+</form>

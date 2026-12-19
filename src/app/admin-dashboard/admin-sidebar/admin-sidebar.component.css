@@ -1,0 +1,27 @@
+.icon-definitions{position:absolute;width:0;height:0;overflow:hidden}
+.icon{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sidebar{width:260px;flex:none;background:linear-gradient(170deg,#e95600,#c83b00);color:#fff;min-height:100vh;padding:27px 15px;position:relative;overflow-x:hidden;overflow-y:auto}
+@media(min-width:768px){.sidebar{height:100%;min-height:0}}
+.brand{display:flex;align-items:center;justify-content:center;gap:7px;margin-bottom:38px}
+.brand-icon,.mobile-brand svg{width:50px;height:50px;fill:none;stroke:currentColor;stroke-width:2.5}
+.brand strong{display:block;font-size:35px;line-height:1}
+.brand span{display:block;font-size:13px;margin-top:8px;white-space:nowrap}
+.sidebar nav{display:grid;gap:5px}
+.nav-item{display:flex;align-items:center;gap:17px;padding:11px 14px;border-radius:10px;font-size:15px;font-weight:700;color:#ffe9dc}
+.nav-item{text-decoration:none}
+.nav-item.active{background:#ff8b2a;color:white}
+.group-toggle{width:100%;border:0;background:transparent;text-align:right;font-family:inherit;cursor:pointer}
+.group-toggle.expanded{background:#ffffff36;color:#fff}
+.chevron{margin-right:auto;font-size:21px;line-height:1;transition:transform .2s}
+.chevron.open{transform:rotate(180deg)}
+.submenu{display:grid;gap:3px;padding:5px 10px}
+.submenu-item{display:block;padding:9px 36px 9px 10px;color:#ffe9dc;font-size:13px;font-weight:700;text-decoration:none;border-radius:8px}
+.submenu-item.active{background:#ffffff38;color:#fff}
+.sidebar nav{position:relative;z-index:1}
+.sidebar-decoration{position:absolute;bottom:25px;left:17px;width:155px;height:155px;fill:none;stroke:#ffb67a;stroke-width:.55;opacity:.45}
+.stat-heading .icon{color:#fb6a14}
+.green .stat-heading .icon{color:#43ae57}
+.panel-title .icon{color:#f86c19}
+@media(max-width:1100px){.sidebar{width:220px}}
+@media(max-width:767px){.sidebar{position:fixed;z-index:20;right:0;top:0;bottom:0;transform:translateX(100%);transition:transform .2s;box-shadow:-4px 0 18px #0002}.sidebar.sidebar-open{transform:translateX(0)}.stat-heading .icon{width:21px;height:21px}.mobile-navigation .active{background:#e95600;color:white;border-radius:9px}.mobile-navigation .icon{width:20px;height:20px}}
+

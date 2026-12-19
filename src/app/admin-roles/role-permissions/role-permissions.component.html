@@ -1,0 +1,11 @@
+<div class="permissions-table" role="table" aria-label="دسترسی‌های نقش">
+  <div class="table-heading" role="row"><span role="columnheader">بخش</span><span role="columnheader">مشاهده</span><span role="columnheader">ایجاد</span><span role="columnheader">ویرایش</span></div>
+  @for (permission of permissions; track permission.section) {
+    <div class="permission-row" role="row">
+      <div class="section-title" role="rowheader"><svg class="icon" aria-hidden="true"><use [attr.href]="'#' + permission.icon" /></svg><strong>{{ permission.title }}</strong></div>
+      <label class="permission-action" role="cell"><input type="checkbox" [(ngModel)]="permission.view" (ngModelChange)="permissionChanged.emit()" [attr.aria-label]="'مشاهده ' + permission.title"><span>مشاهده</span></label>
+      <label class="permission-action" role="cell"><input type="checkbox" [(ngModel)]="permission.create" (ngModelChange)="permissionChanged.emit()" [attr.aria-label]="'ایجاد در ' + permission.title"><span>ایجاد</span></label>
+      <label class="permission-action" role="cell"><input type="checkbox" [(ngModel)]="permission.edit" (ngModelChange)="permissionChanged.emit()" [attr.aria-label]="'ویرایش در ' + permission.title"><span>ویرایش</span></label>
+    </div>
+  }
+</div>

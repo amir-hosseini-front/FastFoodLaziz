@@ -1,0 +1,14 @@
+.icon-definitions{position:absolute;width:0;height:0;overflow:hidden}
+.icon{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.brand{display:flex;align-items:center;justify-content:center;gap:7px;margin-bottom:38px}
+.brand-icon,.mobile-brand svg{width:50px;height:50px;fill:none;stroke:currentColor;stroke-width:2.5}
+.brand strong{display:block;font-size:35px;line-height:1}
+.brand span{display:block;font-size:13px;margin-top:8px;white-space:nowrap}
+.notification{position:relative;display:inline-flex;color:#252525}
+.notification i{position:absolute;width:9px;height:9px;border-radius:50%;background:#f36a14;top:0;right:0}
+.stat-heading .icon{color:#fb6a14}
+.green .stat-heading .icon{color:#43ae57}
+.panel-title .icon{color:#f86c19}
+.mobile-header,.mobile-navigation,.mobile-orders{display:none}
+@media(max-width:767px){.mobile-header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:#fff;border-bottom:1px solid #eee}.plain-button{border:0;background:none;font-size:24px;color:#333}.mobile-brand{display:flex;align-items:center;color:#e75400;font-size:29px;font-weight:900}.mobile-brand svg{width:40px;height:40px}.stat-heading .icon{width:21px;height:21px}.mobile-navigation .icon{width:20px;height:20px}}
+

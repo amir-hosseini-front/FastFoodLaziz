@@ -1,0 +1,19 @@
+<div class="admin-shell min-h-screen" dir="rtl">
+<app-admin-icons />
+  @if (menuOpen) { <button class="menu-backdrop" type="button" aria-label="بستن منو" (click)="toggleMenu()"></button> }
+  <app-admin-sidebar [menuOpen]="menuOpen" />
+  <div class="main-area">
+    <app-admin-mobile-header [menuOpen]="menuOpen" (menuToggle)="toggleMenu()" />
+    <main class="dashboard mx-auto w-full">
+      <app-admin-header />
+      <app-admin-statistics />
+      <div class="insights-grid grid gap-5">
+        <app-admin-popular-foods />
+        <app-admin-sales-chart />
+      </div>
+      <app-admin-recent-orders />
+      <p class="mock-note">اطلاعات این داشبورد نمونه است.</p>
+    </main>
+    <app-admin-mobile-navigation (menuToggle)="toggleMenu()" />
+  </div>
+</div>

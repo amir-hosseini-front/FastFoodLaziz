@@ -1,0 +1,43 @@
+<main class="profile-shell" dir="rtl">
+  @if (customer) {
+    @if (!section) {
+      <header class="brand-header"><a class="brand" routerLink="/"><img class="brand-mark" src="logo-mark.svg" alt=""><strong>فست فود <b>لذیذ</b></strong></a></header>
+      <div class="profile-cover"><div class="avatar">♙</div></div>
+      <section class="identity"><h1>{{ customer.name || 'کاربر لذیذ' }}</h1><p dir="ltr">{{ customer.phoneNumber }}</p></section>
+      <a class="order-count" routerLink="/profile/orders"><span>🛒</span><div><strong>سفارش‌های من</strong><small>مشاهده تاریخچه سفارش‌ها</small></div><span>‹</span></a>
+      <nav class="profile-links" aria-label="بخش‌های پروفایل">
+        <a routerLink="/profile/account"><span class="item-icon">♙</span><strong>اطلاعات حساب کاربری</strong><span class="chevron">‹</span></a>
+        <a routerLink="/profile/addresses"><span class="item-icon">⌖</span><strong>آدرس‌های من</strong><span class="chevron">‹</span></a>
+        <a routerLink="/profile/orders"><span class="item-icon">▤</span><strong>سفارش‌های من</strong><span class="chevron">‹</span></a>
+        <a routerLink="/profile/support"><span class="item-icon">☏</span><strong>پشتیبانی و تماس با ما</strong><span class="chevron">‹</span></a>
+        <a routerLink="/profile/about"><span class="item-icon">ⓘ</span><strong>درباره ما</strong><span class="chevron">‹</span></a>
+      </nav>
+      <button class="logout" (click)="confirmLogout = true">⇥ &nbsp; خروج از حساب کاربری</button>
+      <nav class="bottom-nav" aria-label="ناوبری اصلی"><a routerLink="/menu"><span>☰</span>منو</a><a routerLink="/profile/orders"><span>▤</span>سفارش‌های من</a><a routerLink="/"><span>⌂</span>خانه</a><a class="active" routerLink="/profile"><span>♙</span>پروفایل</a></nav>
+    } @else {
+      <header class="section-header"><a routerLink="/profile" aria-label="بازگشت به پروفایل">→</a><h1>{{ section === 'account' ? 'ویرایش پروفایل' : section === 'addresses' ? (editingAddress ? 'آدرس جدید' : 'آدرس‌های من') : section === 'orders' ? 'سفارش‌های من' : section === 'support' ? 'پشتیبانی و تماس با ما' : 'درباره ما' }}</h1><span></span></header>
+      @if (section === 'account') {
+        <div class="small-avatar">♙</div><form class="form" (ngSubmit)="saveAccount()">
+          <label>نام و نام خانوادگی<input name="customerName" [(ngModel)]="customerName" autocomplete="name" placeholder="نام خود را وارد کنید"></label>
+          <label>شماره موبایل<input name="phoneNumber" [ngModel]="customer.phoneNumber" readonly dir="ltr"></label>
+          <label>تاریخ تولد<input name="birthDate" [(ngModel)]="birthDate" placeholder="مثلاً ۱۳۷۲/۰۵/۱۴"></label>
+          <label>جنسیت<select name="gender" [(ngModel)]="gender"><option value="">انتخاب کنید</option><option value="female">خانم</option><option value="male">آقا</option><option value="other">سایر</option></select></label>
+          @if (errorMessage) { <p class="error" role="alert">{{ errorMessage }}</p> } @if (feedback) { <p class="feedback" role="status">{{ feedback }}</p> }
+          <button class="primary" type="submit">ذخیره تغییرات</button>
+        </form>
+      } @else if (section === 'addresses') {
+        @if (editingAddress) {
+          <form class="form" (ngSubmit)="saveAddress()"><div class="section-illustration">📍</div><label>عنوان آدرس<input name="addressTitle" [(ngModel)]="addressTitle" placeholder="مثلاً منزل، محل کار..."></label><label>آدرس کامل<textarea name="addressText" [(ngModel)]="addressText" placeholder="نام خیابان، پلاک، واحد..."></textarea></label><label>توضیحات (اختیاری)<textarea name="addressDescription" [(ngModel)]="addressDescription" placeholder="توضیحات بیشتر..."></textarea></label>@if (errorMessage) { <p class="error" role="alert">{{ errorMessage }}</p> }<button class="primary" type="submit">ذخیره آدرس</button><button class="secondary" type="button" (click)="editingAddress = false">انصراف</button></form>
+        } @else {
+          <div class="section-intro"><span>📍</span><h2>آدرس‌های خود را مدیریت کنید</h2><p>برای سفارش سریع‌تر، آدرس دلخواه خود را انتخاب کنید.</p></div>
+          <div class="address-list">@for (address of addresses; track address.identifier) { <article class="address-card"><button class="address-select" (click)="selectDefault(address.identifier)" [attr.aria-label]="'انتخاب آدرس ' + address.title"><span class="radio" [class.selected]="address.isDefault"></span><span><strong>{{ address.title }}</strong>@if (address.isDefault) { <small class="badge">پیش‌فرض</small> }<small>{{ address.address }}</small>@if (address.description) { <small>{{ address.description }}</small> }</span></button><div class="address-actions"><button (click)="startAddress(address)" [attr.aria-label]="'ویرایش ' + address.title">✎</button><button (click)="confirmDeleteIdentifier = address.identifier" [attr.aria-label]="'حذف ' + address.title">⌫</button></div></article> } @empty { <p class="empty">هنوز آدرسی ثبت نکرده‌اید.</p><button class="secondary" (click)="loadSampleAddresses()">نمایش آدرس‌های نمونه</button> }</div><button class="primary" (click)="startAddress()">افزودن آدرس جدید</button>
+        }
+      } @else if (section === 'support') {
+        <div class="section-intro"><span>💬</span><h2>ما همیشه در کنار شما هستیم</h2><p>در صورت داشتن سؤال یا مشکل، پیام خود را بنویسید.</p></div><form class="form" (ngSubmit)="sendMessage()"><label>موضوع پیام<select name="supportSubject" [(ngModel)]="supportSubject"><option value="">انتخاب کنید</option><option value="order">سفارش</option><option value="account">حساب کاربری</option><option value="other">سایر</option></select></label><label>پیام شما<textarea name="supportMessage" [(ngModel)]="supportMessage" placeholder="متن پیام را بنویسید..."></textarea></label>@if (errorMessage) { <p class="error" role="alert">{{ errorMessage }}</p> } @if (feedback) { <p class="feedback" role="status">{{ feedback }}</p> }<button class="primary" type="submit">بررسی پیام</button></form>
+      } @else if (section === 'about') {
+        <div class="about"><img class="about-mark" src="logo-mark.svg" alt=""><h2>فست فود <span>لذیذ</span></h2><p>ما در فست فود لذیذ تلاش می‌کنیم با بهترین کیفیت و خدمات، لحظه‌های خوشمزه‌ای برای شما بسازیم.</p></div>
+      } @else { <p class="empty">این بخش وجود ندارد.</p> }
+    }
+    @if (confirmLogout || confirmDeleteIdentifier) { <div class="modal-backdrop"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><div class="modal-icon">!</div><h2 id="dialog-title">{{ confirmLogout ? 'خروج از حساب کاربری' : 'حذف آدرس' }}</h2><p>{{ confirmLogout ? 'آیا از خروج خود مطمئن هستید؟' : 'آیا از حذف این آدرس مطمئن هستید؟' }}</p><div><button class="danger" (click)="confirmLogout ? logout() : deleteAddress()">{{ confirmLogout ? 'خروج' : 'حذف' }}</button><button class="secondary" (click)="confirmLogout = false; confirmDeleteIdentifier = ''">لغو</button></div></div></div> }
+  }
+</main>

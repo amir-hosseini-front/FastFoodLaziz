@@ -1,0 +1,23 @@
+<div class="overlay" (click)="closeForm.emit()"></div>
+<section class="drawer" role="dialog" aria-modal="true" aria-labelledby="group-form-title" dir="rtl">
+  <header><h2 id="group-form-title">{{ editing ? 'ویرایش گروه' : 'افزودن گروه' }}</h2><button type="button" class="close" aria-label="بستن" (click)="closeForm.emit()">×</button></header>
+  <form (ngSubmit)="submit()" #groupForm="ngForm">
+    <div class="fields">
+      <label for="group-title">نام گروه <span class="required">*</span></label>
+      <input id="group-title" name="title" [(ngModel)]="draft.title" required placeholder="مثلاً سایز پیتزا">
+      <label for="selection-type">نوع انتخاب <span class="required">*</span></label>
+      <select id="selection-type" name="selectionType" [(ngModel)]="draft.selectionType" (ngModelChange)="changeSelectionType()"><option value="single">تک انتخابی</option><option value="multiple">چند انتخابی</option></select>
+      <label for="maximum-selections">حداکثر انتخاب</label>
+      <input id="maximum-selections" name="maximumSelections" type="number" min="1" step="1" required [(ngModel)]="draft.maximumSelections" [disabled]="draft.selectionType === 'single'">
+      <div class="toggle-row"><div><strong>انتخاب اجباری</strong><small>انتخاب حداقل یک گزینه الزامی است.</small></div><label class="switch"><input type="checkbox" name="required" [(ngModel)]="draft.required" aria-label="انتخاب اجباری"><span></span></label></div>
+      <div class="toggle-row"><div><strong>فعال</strong><small>نمایش این گروه برای مشتری فعال باشد.</small></div><label class="switch"><input type="checkbox" name="active" [(ngModel)]="draft.active" aria-label="وضعیت گروه"><span></span></label></div>
+      <div class="options"><h3>گزینه‌ها</h3>
+        @for (option of draft.options; track $index; let optionIndex = $index) {
+          <div class="option-row"><input [name]="'option-title-' + optionIndex" [(ngModel)]="option.title" required placeholder="نام گزینه" [attr.aria-label]="'نام گزینه ' + (optionIndex + 1)"><div class="price"><input [name]="'option-price-' + optionIndex" type="number" min="0" step="1" [(ngModel)]="option.price" required [attr.aria-label]="'قیمت گزینه ' + (optionIndex + 1)"><span>تومان</span></div><button type="button" class="remove-option" [attr.aria-label]="'حذف گزینه ' + (optionIndex + 1)" (click)="removeOption(optionIndex)">×</button></div>
+        }
+        <button class="add-option" type="button" (click)="addOption()">＋ افزودن گزینه</button>
+      </div>
+    </div>
+    <footer><button type="submit" [disabled]="groupForm.invalid || !draft.title.trim() || !draft.options.length">ذخیره گروه</button></footer>
+  </form>
+</section>

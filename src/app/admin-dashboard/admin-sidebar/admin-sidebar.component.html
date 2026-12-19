@@ -1,0 +1,28 @@
+<aside class="sidebar" [class.sidebar-open]="menuOpen">
+    <div class="brand"><svg class="brand-icon"><use href="#chef"/></svg><div><strong>لذیذ</strong><span>مدیریت رستوران</span></div></div>
+    <nav aria-label="منوی مدیریت">
+      @for (item of navigation; track item.title) {
+        @if (item.children) {
+          <div class="navigation-group">
+            <button type="button" class="nav-item group-toggle" [class.expanded]="productsOpen" [attr.aria-expanded]="productsOpen" aria-controls="products-submenu" (click)="productsOpen = !productsOpen">
+              <svg class="icon"><use [attr.href]="'#' + item.icon"/></svg><span>{{ item.title }}</span><span class="chevron" [class.open]="productsOpen">⌄</span>
+            </button>
+            @if (productsOpen) {
+              <div class="submenu" id="products-submenu">
+                @for (child of item.children; track child.title) {
+                  @if (child.path) { <a class="submenu-item" [routerLink]="child.path" routerLinkActive="active" ariaCurrentWhenActive="page">{{ child.title }}</a> }
+                  @else { <div class="submenu-item">{{ child.title }}</div> }
+                }
+              </div>
+            }
+          </div>
+        } @else if (item.path) {
+          <a class="nav-item" [routerLink]="item.path" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page"><svg class="icon"><use [attr.href]="'#' + item.icon"/></svg><span>{{ item.title }}</span></a>
+        } @else {
+          <div class="nav-item"><svg class="icon"><use [attr.href]="'#' + item.icon"/></svg><span>{{ item.title }}</span></div>
+        }
+      }
+    </nav>
+    <svg class="sidebar-decoration"><use href="#cloche"/></svg>
+  </aside>
+

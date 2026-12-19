@@ -1,0 +1,6 @@
+<section class="stats-grid grid grid-cols-2 gap-3 xl:grid-cols-4" aria-label="آمار رستوران">
+        @for (statistic of dashboard.statistics; track statistic.title) {
+          <article class="stat-card" [class]="'stat-card ' + statistic.tone"><div class="stat-heading"><svg class="icon"><use [attr.href]="'#' + statistic.icon"/></svg><h2>{{ statistic.title }}</h2></div><div class="stat-value">{{ statistic.value }} <small>{{ statistic.unit }}</small></div><p>@if (statistic.change) { <span class="change">↑ {{ statistic.change }}</span> نسبت به دیروز } @else { در حال آماده‌سازی و ارسال }</p></article>
+        }
+      </section>
+

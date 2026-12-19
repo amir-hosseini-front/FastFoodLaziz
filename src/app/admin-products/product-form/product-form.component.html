@@ -1,0 +1,17 @@
+<div class="overlay" (click)="closeForm.emit()"></div>
+<section class="drawer" role="dialog" aria-modal="true" aria-labelledby="product-form-title" dir="rtl">
+  <header><h2 id="product-form-title"><span>♧</span> {{ editing ? 'ویرایش محصول' : 'افزودن محصول' }}</h2><button type="button" class="close" aria-label="بستن" (click)="closeForm.emit()">×</button></header>
+  <form (ngSubmit)="submit()" #productForm="ngForm">
+    <div class="fields">
+      <section class="form-card"><h3>اطلاعات محصول</h3><div class="product-fields"><div class="details">
+        <label for="product-title">نام محصول <span>*</span></label><input id="product-title" name="title" [(ngModel)]="draft.title" required placeholder="مثلاً برگر مخصوص">
+        <label for="product-category">دسته‌بندی <span>*</span></label><select id="product-category" name="category" [(ngModel)]="draft.categoryIdentifier"><option [ngValue]="0">انتخاب دسته‌بندی</option>@for (category of categoriesService.categories(); track category.identifier) { <option [ngValue]="category.identifier">{{ category.title }}{{ category.active ? '' : ' (غیرفعال)' }}</option> }</select>
+        <label for="product-price">قیمت پایه <span>*</span></label><div class="price"><input id="product-price" name="price" type="number" min="0" step="1" required [(ngModel)]="draft.price"><span>تومان</span></div>
+      </div><div class="image-column"><label class="image-picker" for="product-image">@if (draft.image) { <img [src]="draft.image" alt="تصویر محصول"> } @else { <span>＋<br>انتخاب تصویر</span> }<b>✎</b></label><input class="file-input" id="product-image" type="file" accept="image/*" (change)="selectImage($event)">@if (imageError) { <small class="error">{{ imageError }}</small> }</div></div>
+      <div class="description"><label for="product-description">توضیحات</label><textarea id="product-description" name="description" [(ngModel)]="draft.description" placeholder="توضیحات محصول را بنویسید..."></textarea></div>
+      <div class="status-row"><strong>فعال</strong><label class="switch"><input type="checkbox" name="active" [(ngModel)]="draft.active" aria-label="وضعیت محصول"><span></span></label></div></section>
+      <section class="form-card groups"><h3>گروه‌های انتخاب</h3><div class="group-list">@for (group of groupsService.groups(); track group.identifier) { <label class="group-row"><input type="checkbox" [checked]="draft.selectionGroupIdentifiers.includes(group.identifier)" (change)="toggleGroup(group.identifier, $event)"><strong>{{ group.title }}</strong><small>{{ group.selectionType === 'single' ? 'تک انتخابی' : 'چند انتخابی' }}{{ group.active ? '' : ' · غیرفعال' }}</small><span [class.required]="group.required">{{ group.required ? 'اجباری' : 'اختیاری' }}</span></label> } @empty { <p class="empty">هنوز گروه انتخابی ساخته نشده است.</p> }</div></section>
+    </div>
+    <footer><button class="save" type="submit" [disabled]="productForm.invalid || !draft.title.trim() || !draft.categoryIdentifier">ذخیره محصول</button><button class="cancel" type="button" (click)="closeForm.emit()">انصراف</button></footer>
+  </form>
+</section>

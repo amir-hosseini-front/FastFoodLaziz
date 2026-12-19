@@ -1,0 +1,17 @@
+<div class="admin-shell" dir="rtl">
+  <app-admin-icons />
+  @if (menuOpen) { <button class="menu-backdrop" type="button" aria-label="بستن منو" (click)="menuOpen = false"></button> }
+  <app-admin-sidebar [menuOpen]="menuOpen" />
+  <div class="main-area">
+    <app-admin-mobile-header [menuOpen]="menuOpen" (menuToggle)="menuOpen = !menuOpen" />
+    <main class="content">
+      <header><h1>گروه‌های انتخاب</h1><p>مدیریت گروه‌های انتخاب و گزینه‌های اضافی محصولات (مانند سایز، نوع نان، مخلفات و...)</p></header>
+      <div class="add-row"><button class="add-button" type="button" (click)="openForm()">＋ افزودن گروه</button></div>
+      <div class="toolbar"><label class="search"><span>⌕</span><input type="search" placeholder="جستجو در گروه‌ها..." aria-label="جستجو در گروه‌ها" [ngModel]="search()" (ngModelChange)="search.set($event)"></label><label class="status-filter">وضعیت: <select aria-label="فیلتر وضعیت" [ngModel]="status()" (ngModelChange)="status.set($event)"><option value="all">همه وضعیت‌ها</option><option value="active">فعال</option><option value="inactive">غیرفعال</option></select></label></div>
+      <app-selection-group-list [groups]="filteredGroups()" (edit)="openForm($event)" (remove)="groupToRemove = $event" />
+      <p class="mock-note">داده‌ها نمونه هستند و با بارگذاری دوباره صفحه بازنشانی می‌شوند.</p>
+    </main>
+  </div>
+  @if (formOpen) { <app-selection-group-form [group]="editingGroup" (closeForm)="formOpen = false" (saveGroup)="saveGroup($event)" /> }
+  @if (groupToRemove) { <div class="confirm-overlay"><section class="confirm" role="alertdialog" aria-modal="true" aria-labelledby="delete-title"><h2 id="delete-title">حذف گروه</h2><p>گروه «{{ groupToRemove.title }}» حذف شود؟</p><div><button type="button" class="delete-button" (click)="removeGroup()">حذف</button><button type="button" class="cancel-button" (click)="groupToRemove = null">انصراف</button></div></section></div> }
+</div>

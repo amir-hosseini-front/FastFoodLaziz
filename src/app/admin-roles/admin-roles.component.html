@@ -1,0 +1,24 @@
+<div class="admin-shell" dir="rtl">
+  <app-admin-icons />
+  @if (menuOpen) { <button class="menu-backdrop" type="button" aria-label="بستن منو" (click)="menuOpen = false"></button> }
+  <app-admin-sidebar [menuOpen]="menuOpen" />
+  <div class="main-area">
+    <app-admin-mobile-header [menuOpen]="menuOpen" (menuToggle)="menuOpen = !menuOpen" />
+    <main class="content">
+      <h1>نقش‌ها و سطح دسترسی</h1>
+      <section class="panel" aria-label="تنظیم سطح دسترسی نقش‌ها">
+        <h2>انتخاب نقش</h2>
+        <div class="role-buttons" role="group" aria-label="انتخاب نقش">
+          @for (role of roles; track role.value) {
+            <button type="button" [class.selected]="selectedRole === role.value" [attr.aria-pressed]="selectedRole === role.value" (click)="selectRole(role.value)">{{ role.title }}</button>
+          }
+        </div>
+        <div class="notice"><span aria-hidden="true">ⓘ</span> دسترسی‌های نقش {{ roleTitle() }}</div>
+        <app-role-permissions [permissions]="drafts[selectedRole]" (permissionChanged)="savedMessage = ''" />
+        @if (savedMessage) { <p class="saved-message" role="status">{{ savedMessage }}</p> }
+        <div class="actions"><button class="save-button" type="button" (click)="save()">ذخیره تغییرات <span aria-hidden="true">▣</span></button><button class="cancel-button" type="button" (click)="reset()">انصراف</button></div>
+      </section>
+      <p class="mock-note">دسترسی‌ها نمونه‌اند و فقط تا پایان نشست در حافظه نگهداری می‌شوند؛ کنترل دسترسی واقعی به بک‌اند نیاز دارد.</p>
+    </main>
+  </div>
+</div>

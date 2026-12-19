@@ -1,0 +1,24 @@
+<div class="admin-shell" dir="rtl">
+  <app-admin-icons />
+  @if (menuOpen) { <button type="button" class="menu-backdrop" aria-label="بستن منو" (click)="menuOpen = false"></button> }
+  <app-admin-sidebar [menuOpen]="menuOpen" />
+  <div class="main-area">
+    <app-admin-mobile-header [menuOpen]="menuOpen" (menuToggle)="menuOpen = !menuOpen" />
+    <main class="content">
+      <h1><span>⚙</span> تنظیمات</h1>
+      <nav class="settings-tabs" aria-label="بخش‌های تنظیمات">
+        <button type="button" [class.active]="selectedTab === 'restaurant'" (click)="selectedTab = 'restaurant'">⌂ <span>اطلاعات رستوران</span></button>
+        <button type="button" [class.active]="selectedTab === 'orders'" (click)="selectedTab = 'orders'">♧ <span>سفارش و ارسال</span></button>
+        <button type="button" [class.active]="selectedTab === 'hours'" (click)="selectedTab = 'hours'">◷ <span>ساعات کاری</span></button>
+        <button type="button" [class.active]="selectedTab === 'users'" (click)="selectedTab = 'users'">♙ <span>کاربران و دسترسی</span></button>
+      </nav>
+      @switch (selectedTab) {
+        @case ('restaurant') { <app-restaurant-settings /> }
+        @case ('orders') { <app-order-settings /> }
+        @case ('hours') { <app-working-hours /> }
+        @case ('users') { <app-settings-users /> }
+      }
+      <p class="mock-note">اطلاعات نمونه هستند و تغییرات فقط تا پایان این نشست نگهداری می‌شوند.</p>
+    </main>
+  </div>
+</div>

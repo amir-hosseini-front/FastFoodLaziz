@@ -1,0 +1,8 @@
+<main class="success" dir="rtl">@if (isReady) { @if (order; as completedOrder) {
+  <header><a class="home-icon" routerLink="/" aria-label="خانه">⌂</a><a class="brand" routerLink="/"><img class="brand-mark" src="logo-mark.svg" alt=""><strong>فست فود <b>لذیذ</b></strong></a></header>
+  <div class="illustration"><img src="food-burger.png" alt=""><span class="check">✓</span><span class="drink">🥤</span></div>
+  <h1>سفارش آزمایشی شما ثبت شد!</h1><p class="thanks">ممنون از انتخاب شما ♥</p><p class="notice">این ثبت فقط در مرورگر شماست؛ پرداخت یا سفارشی به رستوران ارسال نشده است.</p>
+  <section class="order-number"><small>شماره سفارش آزمایشی</small><strong dir="ltr">#{{ completedOrder.identifier }}</strong></section>
+  <section class="status"><span>🛵</span><p>وضعیت نمایشی سفارش: <strong>در حال آماده‌سازی</strong></p></section>
+  <a class="primary" routerLink="/">⌂ &nbsp; بازگشت به خانه</a><a class="secondary" routerLink="/profile/orders">▤ &nbsp; مشاهده سفارش‌ها</a>
+} @else { <div class="missing"><p>سفارش آزمایشی پیدا نشد.</p><a routerLink="/profile/orders">مشاهده سفارش‌ها</a></div> } }</main>

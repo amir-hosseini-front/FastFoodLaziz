@@ -1,0 +1,8 @@
+<form class="panel" (ngSubmit)="save()">
+  <div class="notice">ⓘ &nbsp; ساعات کاری رستوران را برای هر روز هفته تنظیم کنید. این ساعات نمونه هستند و صرفاً برای نمایش می‌باشند.</div>
+  <div class="days">@for (day of days; track day.day; let index = $index) {
+    <div class="day"><strong class="day-name">{{ day.day }}</strong><div class="day-status"><label class="toggle"><input type="checkbox" [name]="'open' + index" [(ngModel)]="day.open" [attr.aria-label]="'باز بودن ' + day.day"><span></span></label><span class="badge" [class.closed]="!day.open">{{ day.open ? 'باز' : 'بسته' }}</span></div><label class="field">ساعت شروع<input type="time" [name]="'start' + index" [(ngModel)]="day.start" [disabled]="!day.open"></label><label class="field">ساعت پایان<input type="time" [name]="'end' + index" [(ngModel)]="day.end" [disabled]="!day.open"></label></div>
+  }</div>
+  @if (error) { <p class="error" role="alert">{{ error }}</p> } @if (message) { <p class="message" role="status">{{ message }}</p> }
+  <div class="actions"><button class="primary" type="submit">✓ &nbsp; ذخیره تغییرات</button></div>
+</form>

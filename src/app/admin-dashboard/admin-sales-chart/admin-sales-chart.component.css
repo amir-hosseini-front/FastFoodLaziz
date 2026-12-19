@@ -1,0 +1,16 @@
+.icon-definitions{position:absolute;width:0;height:0;overflow:hidden}
+.icon{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.stat-heading .icon{color:#fb6a14}
+.green .stat-heading .icon{color:#43ae57}
+.panel{background:#fff;border:1px solid #ededed;border-radius:14px;box-shadow:0 2px 5px #0000000c}
+.panel-title{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:800;margin:0}
+.panel-title .icon{color:#f86c19}
+.popular-panel,.chart-panel{padding:19px}
+.chart-panel{min-width:0}
+.chart{display:flex;direction:ltr;height:170px;margin-top:24px;gap:10px}
+.chart-labels{display:flex;flex-direction:column;justify-content:space-between;font-size:10px;color:#8d8a87;text-align:right}
+.chart-plot{flex:1;min-width:0;background-image:linear-gradient(#ececec 1px,transparent 1px),linear-gradient(90deg,#f2f2f2 1px,transparent 1px);background-size:100% 25%,16.666% 100%;border-bottom:1px solid #dedede}
+.chart-plot svg{width:100%;height:100%;overflow:visible}
+.chart-days{direction:ltr;display:flex;justify-content:space-between;margin:9px 0 0 35px;color:#777;font-size:10px}
+@media(max-width:767px){.stat-heading .icon{width:21px;height:21px}.chart-panel,.popular-panel{padding:15px}.panel-title{font-size:15px}.chart{height:135px;margin-top:20px}.chart-days{font-size:8px;margin-left:28px}.chart-labels{font-size:9px}.mobile-navigation .icon{width:20px;height:20px}}
+

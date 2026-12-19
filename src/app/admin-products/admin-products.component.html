@@ -1,0 +1,16 @@
+<div class="admin-shell" dir="rtl">
+  <app-admin-icons />
+  @if (menuOpen) { <button class="menu-backdrop" type="button" aria-label="بستن منو" (click)="menuOpen = false"></button> }
+  <app-admin-sidebar [menuOpen]="menuOpen" />
+  <div class="main-area">
+    <app-admin-mobile-header [menuOpen]="menuOpen" (menuToggle)="menuOpen = !menuOpen" />
+    <main class="content">
+      <header><div><h1>منوی غذا</h1><p>مدیریت محصولات و آیتم‌های منو</p></div><button class="add-button" type="button" (click)="openForm()">＋ افزودن محصول</button></header>
+      <div class="toolbar"><label class="search"><span>⌕</span><input type="search" placeholder="جستجوی محصول..." aria-label="جستجوی محصول" [ngModel]="search()" (ngModelChange)="search.set($event)"></label><select aria-label="فیلتر دسته‌بندی" [ngModel]="category()" (ngModelChange)="category.set($event)"><option [ngValue]="0">همه دسته‌بندی‌ها</option>@for (categoryItem of categoriesService.categories(); track categoryItem.identifier) { <option [ngValue]="categoryItem.identifier">{{ categoryItem.title }}</option> }</select><select aria-label="فیلتر وضعیت" [ngModel]="status()" (ngModelChange)="status.set($event)"><option value="all">همه وضعیت‌ها</option><option value="active">فعال</option><option value="inactive">غیرفعال</option></select></div>
+      <app-product-list [products]="filteredProducts()" (edit)="openForm($event)" (remove)="productToRemove = $event" />
+      <p class="mock-note">داده‌ها نمونه هستند و با بارگذاری دوباره صفحه بازنشانی می‌شوند.</p>
+    </main>
+  </div>
+  @if (formOpen) { <app-product-form [product]="editingProduct" (closeForm)="formOpen = false" (saveProduct)="saveProduct($event)" /> }
+  @if (productToRemove) { <div class="confirm-overlay"><section class="confirm" role="alertdialog" aria-modal="true" aria-labelledby="delete-product-title"><h2 id="delete-product-title">حذف محصول</h2><p>محصول «{{ productToRemove.title }}» حذف شود؟</p><div><button type="button" class="delete-button" (click)="removeProduct()">حذف</button><button type="button" class="cancel-button" (click)="productToRemove = null">انصراف</button></div></section></div> }
+</div>

@@ -1,0 +1,2 @@
+<section class="panel popular-panel"><h2 class="panel-title"><svg class="icon"><use href="#fire"/></svg> پرفروش‌ترین غذاها</h2><div class="food-list">@for (food of dashboard.popularFoods; track food.title) {<div class="food-row"><img [src]="food.image" [alt]="food.title"><div><strong>{{ food.title }}</strong><span>{{ food.orders }} سفارش</span></div></div>}</div></section>
+

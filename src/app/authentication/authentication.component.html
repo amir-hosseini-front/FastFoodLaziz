@@ -1,0 +1,31 @@
+<main class="authentication" dir="rtl">
+  <a class="back" routerLink="/extras" aria-label="بازگشت به سفارش">→</a>
+  <a class="brand" routerLink="/"><img class="brand-mark" src="logo-mark.svg" alt=""><span>فست فود <b>لذیذ</b></span></a>
+  <div class="illustration"><span class="decoration decoration-one"></span><span class="decoration decoration-two"></span><img src="food-burger.png" alt="همبرگر خوشمزه"><span class="fries">🍟</span><span class="drink">🥤</span></div>
+  @if (!awaitingVerification) {
+    <section class="form-section">
+      <h1>{{ registration ? 'ساخت حساب کاربری' : 'ورود به حساب کاربری' }}</h1>
+      <p>برای ادامه سفارش، شماره موبایل خود را وارد کنید</p>
+      <form (ngSubmit)="requestCode()" novalidate>
+        @if (registration) { <label class="field"><span>نام شما</span><input name="customerName" [(ngModel)]="customerName" placeholder="نام و نام خانوادگی" autocomplete="name"></label> }
+        <label class="field"><span>شماره موبایل</span><input name="phoneNumber" [(ngModel)]="phoneNumber" placeholder="۰۹۱۲۳۴۵۶۷۸۹" type="tel" inputmode="tel" autocomplete="tel" maxlength="15"></label>
+        @if (errorMessage) { <p class="error" role="alert">{{ errorMessage }}</p> }
+        <button class="primary" type="submit">دریافت کد تأیید <span>←</span></button>
+      </form>
+      <button class="switch-mode" (click)="changeMode()">{{ registration ? 'حساب کاربری دارید؟' : 'حساب کاربری ندارید؟' }} <strong>{{ registration ? 'وارد شوید' : 'ثبت‌نام کنید' }}</strong></button>
+    </section>
+  } @else {
+    <section class="form-section verification">
+      <h1>کد تأیید را وارد کنید</h1>
+      <p>شماره موبایل: <b dir="ltr">{{ phoneNumber }}</b></p>
+      <p class="mock-notice">کد آزمایشی شما: <b dir="ltr">{{ authentication.verificationCode }}</b></p>
+      <form (ngSubmit)="confirmCode()" novalidate>
+        <label class="field"><span>کد تأیید</span><input name="verificationCode" [(ngModel)]="verificationCode" placeholder="کد چهار رقمی" inputmode="numeric" autocomplete="one-time-code" maxlength="4"></label>
+        @if (errorMessage) { <p class="error" role="alert">{{ errorMessage }}</p> }
+        <button class="primary" type="submit">تأیید و ادامه <span>←</span></button>
+      </form>
+      <button class="switch-mode" (click)="editPhoneNumber()">ویرایش شماره موبایل</button>
+    </section>
+  }
+  <div class="bottom-decoration"></div>
+</main>

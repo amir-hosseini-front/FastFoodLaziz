@@ -1,0 +1,11 @@
+:host{display:block;color:#292723}
+.admin-shell{background:#f8f8f8;display:flex;min-height:100vh}
+.icon-definitions{position:absolute;width:0;height:0;overflow:hidden}
+.main-area{min-width:0;flex:1}
+.dashboard{max-width:1500px;padding:30px 32px}
+.insights-grid{grid-template-columns:minmax(220px,1fr) minmax(0,2.1fr);margin-bottom:20px}
+.mock-note{font-size:11px;color:#aaa;text-align:left;margin:10px 2px}
+.menu-backdrop{display:none}
+@media(max-width:767px){.menu-backdrop{display:block;position:fixed;inset:0;z-index:19;background:#0006;border:0}}
+@media(max-width:1100px){.dashboard{padding:25px 22px}}
+@media(max-width:767px){.admin-shell{display:block}.main-area{width:100%}.dashboard{padding:18px 16px 85px}.insights-grid{display:flex;flex-direction:column-reverse;gap:14px;margin-bottom:14px}.mock-note{text-align:center}}

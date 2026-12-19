@@ -1,0 +1,21 @@
+.icon-definitions{position:absolute;width:0;height:0;overflow:hidden}
+.icon{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dashboard{max-width:1500px;padding:30px 32px}
+.stats-grid{margin-bottom:20px}
+.stat-card{border:1px solid #eee9e5;border-radius:14px;padding:17px 18px;min-height:140px;box-shadow:0 2px 4px #0000000a}
+.stat-card.peach{background:#fff4e9}
+.stat-card.pink{background:#fcf4f2}
+.stat-card.green{background:#eff9ef}
+.stat-card.rose{background:#fcf2f3}
+.stat-heading{display:flex;align-items:center;gap:9px}
+.stat-heading .icon{color:#fb6a14}
+.green .stat-heading .icon{color:#43ae57}
+.stat-heading h2{font-size:15px;margin:0;font-weight:800}
+.stat-value{font-size:25px;font-weight:900;text-align:center;margin:12px 0 7px;white-space:nowrap}
+.stat-value small{font-size:11px;font-weight:500}
+.stat-card p{text-align:center;color:#86817e;font-size:11px;margin:0}
+.change{color:#43a453;background:#dcf1dc;border-radius:5px;padding:1px 5px;font-weight:800}
+.panel-title .icon{color:#f86c19}
+@media(max-width:1100px){.dashboard{padding:25px 22px}.stat-card{padding:15px 10px}.stat-value{font-size:21px}}
+@media(max-width:767px){.dashboard{padding:18px 16px 85px}.stats-grid{gap:10px;margin-bottom:14px}.stat-card{min-height:112px;padding:12px}.stat-heading h2{font-size:12px}.stat-heading .icon{width:21px;height:21px}.stat-value{font-size:20px;margin:9px 0 3px}.stat-card p{font-size:9px}.mobile-navigation .icon{width:20px;height:20px}}
+

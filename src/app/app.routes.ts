@@ -1,3 +1,45 @@
 import { Routes } from '@angular/router';
+import { MenuComponent } from './menu/menu.component';
+import { AuthenticationComponent } from './authentication/authentication.component';
+import { OrderReviewComponent } from './order-review/order-review.component';
+import { ProfileComponent } from './profile/profile.component';
+import { OrderHistoryComponent } from './order-history/order-history.component';
+import { OrderSuccessComponent } from './order-success/order-success.component';
+import { AdminDashboardComponent } from './admin-dashboard/admin-dashboard.component';
+import { AdminCategoriesComponent } from './admin-categories/admin-categories.component';
+import { AdminSelectionGroupsComponent } from './admin-selection-groups/admin-selection-groups.component';
+import { AdminProductsComponent } from './admin-products/admin-products.component';
+import { AdminNewOrderComponent } from './admin-new-order/admin-new-order.component';
+import { AdminKitchenComponent } from './admin-kitchen/admin-kitchen.component';
+import { AdminOrdersComponent } from './admin-orders/admin-orders.component';
+import { AdminCustomersComponent } from './admin-customers/admin-customers.component';
+import { AdminDiscountsComponent } from './admin-discounts/admin-discounts.component';
+import { AdminReportsComponent } from './admin-reports/admin-reports.component';
+import { AdminSettingsComponent } from './admin-settings/admin-settings.component';
+import { AdminRolesComponent } from './admin-roles/admin-roles.component';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+  { path: 'admin', component: AdminDashboardComponent },
+  { path: 'admin/categories', component: AdminCategoriesComponent },
+  { path: 'admin/selection-groups', component: AdminSelectionGroupsComponent },
+  { path: 'admin/products', component: AdminProductsComponent },
+  { path: 'admin/new-order', component: AdminNewOrderComponent },
+  { path: 'admin/kitchen', component: AdminKitchenComponent },
+  { path: 'admin/orders', component: AdminOrdersComponent },
+  { path: 'admin/customers', component: AdminCustomersComponent },
+  { path: 'admin/discounts', component: AdminDiscountsComponent },
+  { path: 'admin/reports', component: AdminReportsComponent },
+  { path: 'admin/settings', component: AdminSettingsComponent },
+  { path: 'admin/roles', component: AdminRolesComponent },
+  { path: '', component: MenuComponent, data: { page: 'home' } },
+  { path: 'menu', component: MenuComponent, data: { page: 'menu' } },
+  { path: 'extras', component: MenuComponent, data: { page: 'extras' } },
+  { path: 'authentication', component: AuthenticationComponent },
+  { path: 'order-review', component: OrderReviewComponent },
+  { path: 'order-success/:identifier', component: OrderSuccessComponent },
+  { path: 'profile', component: ProfileComponent },
+  { path: 'profile/orders', component: OrderHistoryComponent },
+  { path: 'profile/orders/:identifier', component: OrderHistoryComponent },
+  { path: 'profile/:section', component: ProfileComponent },
+  { path: '**', redirectTo: '' }
+];

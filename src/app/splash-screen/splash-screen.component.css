@@ -1,0 +1,15 @@
+:host { display: contents; }
+.splash { position: fixed; inset: 0; z-index: 100; display: flex; justify-content: center; overflow: hidden; background: #100e0d; color: #fff; }
+.splash::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, #100e0d 0%, #100e0d 40%, transparent 68%), url('/splash-food.png') center bottom / cover no-repeat; }
+.splash::after { content: ''; position: absolute; width: 45%; height: 70px; right: -10%; bottom: -40px; border-radius: 50% 50% 0 0; background: #ff9100; transform: rotate(-12deg); }
+.splash-content { position: relative; z-index: 1; width: 100%; padding: max(9vh, 45px) 20px 0; text-align: center; }
+.splash-logo { width: 120px; height: 100px; object-fit: contain; }
+h1 { margin: 12px 0 0; font-size: clamp(28px, 8vw, 40px); font-weight: 900; }
+h1 span { color: #ff9000; }
+p { margin: 12px 0 24px; color: #a5a0a0; font-size: 14px; }
+.loading-dots { display: flex; justify-content: center; gap: 9px; direction: ltr; }
+.loading-dots span { width: 10px; height: 10px; border-radius: 50%; background: #3d3937; animation: pulse 1.2s infinite; }
+.loading-dots span:nth-child(2) { animation-delay: .2s; }
+.loading-dots span:nth-child(3) { animation-delay: .4s; }
+@keyframes pulse { 0%, 70%, 100% { background: #3d3937; } 35% { background: #ff9000; } }
+@media (prefers-reduced-motion: reduce) { .loading-dots span { animation: none; }.loading-dots span:first-child { background: #ff9000; } }

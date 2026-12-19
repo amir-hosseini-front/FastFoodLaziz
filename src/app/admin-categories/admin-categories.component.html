@@ -1,0 +1,20 @@
+<div class="admin-shell" dir="rtl">
+  <app-admin-icons />
+  @if (menuOpen) { <button class="menu-backdrop" type="button" aria-label="بستن منو" (click)="menuOpen = false"></button> }
+  <app-admin-sidebar [menuOpen]="menuOpen" />
+  <div class="main-area">
+    <app-admin-mobile-header [menuOpen]="menuOpen" (menuToggle)="menuOpen = !menuOpen" />
+    <main class="content">
+      <header><h1>دسته‌بندی‌ها</h1><p>مدیریت دسته‌بندی‌های منو رستوران لذیذ</p></header>
+      <div class="toolbar">
+        <label class="search"><span>⌕</span><input type="search" placeholder="جستجوی دسته‌بندی..." aria-label="جستجوی دسته‌بندی" [ngModel]="search()" (ngModelChange)="search.set($event)"></label>
+        <select aria-label="فیلتر وضعیت" [ngModel]="status()" (ngModelChange)="status.set($event)"><option value="all">همه وضعیت‌ها</option><option value="active">فعال</option><option value="inactive">غیرفعال</option></select>
+        <button class="add-button" type="button" (click)="openForm()"><span>＋</span> افزودن دسته‌بندی</button>
+      </div>
+      <app-category-list [categories]="filteredCategories()" (edit)="openForm($event)" (remove)="categoryToRemove = $event" />
+      <p class="mock-note">داده‌ها نمونه هستند و با بارگذاری دوباره صفحه بازنشانی می‌شوند.</p>
+    </main>
+  </div>
+  @if (formOpen) { <app-category-form [category]="editingCategory" (closeForm)="formOpen = false" (saveCategory)="saveCategory($event)" /> }
+  @if (categoryToRemove) { <div class="confirm-overlay"><section class="confirm" role="alertdialog" aria-modal="true" aria-labelledby="delete-title"><h2 id="delete-title">حذف دسته‌بندی</h2><p>دسته‌بندی «{{ categoryToRemove.title }}» حذف شود؟</p><div><button type="button" class="delete-button" (click)="removeCategory()">حذف</button><button type="button" class="cancel-button" (click)="categoryToRemove = null">انصراف</button></div></section></div> }
+</div>

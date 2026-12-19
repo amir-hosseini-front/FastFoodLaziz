@@ -1,1 +1,20 @@
-/* You can add global styles to this file, and also import other style files */
+@import '../public/fonts/Vazirmatn-font-face.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; }
+html { background: #f3effa; }
+body { margin: 0; color: #211443; font-family: Vazirmatn, Tahoma, Arial, sans-serif; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #ff9a1f; outline-offset: 3px; }
+
+html:has(.home-shell), html:has(.home-shell) body { scrollbar-width: none; }
+html:has(.home-shell)::-webkit-scrollbar, html:has(.home-shell) body::-webkit-scrollbar { display: none; }
+
+@media (min-width: 768px) {
+  .admin-shell { height: 100vh; height: 100dvh; overflow: hidden; }
+  .admin-shell > .main-area { min-height: 0; overflow-y: auto; }
+}

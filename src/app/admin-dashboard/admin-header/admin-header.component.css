@@ -1,0 +1,16 @@
+.icon-definitions{position:absolute;width:0;height:0;overflow:hidden}
+.icon{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dashboard{max-width:1500px;padding:30px 32px}
+.dashboard-header{margin-bottom:30px}
+.greeting h1{font-size:22px;font-weight:800;margin:0 0 4px}
+.greeting p{font-size:13px;color:#98938f;margin:0}
+.header-chip{display:flex;align-items:center;gap:12px;background:white;border:1px solid #ededed;box-shadow:0 2px 8px #0000000b;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;color:#4c4947;white-space:nowrap}
+.header-chip b{font-size:18px;margin-right:12px}
+.notification{position:relative;display:inline-flex;color:#252525}
+.notification i{position:absolute;width:9px;height:9px;border-radius:50%;background:#f36a14;top:0;right:0}
+.stat-heading .icon{color:#fb6a14}
+.green .stat-heading .icon{color:#43ae57}
+.panel-title .icon{color:#f86c19}
+@media(max-width:1100px){.dashboard{padding:25px 22px}.header-actions{gap:9px}.restaurant-chip{display:none}}
+@media(max-width:767px){.dashboard{padding:18px 16px 85px}.dashboard-header{margin-bottom:20px}.greeting h1{font-size:19px}.greeting p{font-size:12px}.header-actions{display:none}.stat-heading .icon{width:21px;height:21px}.mobile-navigation .icon{width:20px;height:20px}}
+
