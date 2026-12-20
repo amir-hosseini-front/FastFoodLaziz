@@ -5,5 +5,6 @@ import { RouterLink } from '@angular/router';
 export class HomeNavigationComponent {
   @Input() count = 0;
   @Input() total = 0;
+  @Input() activePage: 'home' | 'menu' | 'orders' = 'home';
   @Output() openCart = new EventEmitter<void>();
 }

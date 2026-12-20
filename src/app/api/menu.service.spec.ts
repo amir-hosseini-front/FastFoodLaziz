@@ -40,4 +40,15 @@ describe('customer catalog', () => {
     expect(products.products().find(item => item.title === 'محصول جدید')?.identifier).not.toBe(product.identifier);
     expect(menu.totalCount).toBe(0);
   });
+
+  it('keeps customized cart items separate and includes option prices', () => {
+    const product = menu.products[0];
+    menu.addToCart(product.identifier, 2, [{ group: 'مخلفات', option: 'پنیر', price: 30000 }], 'بدون پیاز');
+    menu.addToCart(product.identifier, 1, [], '');
+    expect(menu.availableCartItems.length).toBe(2);
+    expect(menu.totalCount).toBe(3);
+    expect(menu.totalPrice).toBe(product.price * 3 + 60000);
+    menu.changeCartQuantity(menu.availableCartItems[0].identifier, -1);
+    expect(menu.totalPrice).toBe(product.price * 2 + 30000);
+  });
 });

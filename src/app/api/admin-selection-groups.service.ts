@@ -17,7 +17,8 @@ export class AdminSelectionGroupsService {
   readonly groups = signal<SelectionGroup[]>([
     { identifier: 1, title: 'سایز پیتزا', selectionType: 'single', maximumSelections: 1, required: true, active: true, options: [{ title: 'کوچک', price: 0 }, { title: 'متوسط', price: 30000 }, { title: 'بزرگ', price: 60000 }] },
     { identifier: 2, title: 'نوع نان', selectionType: 'single', maximumSelections: 1, required: false, active: true, options: [{ title: 'نان معمولی', price: 0 }, { title: 'نان سبوس‌دار', price: 0 }] },
-    { identifier: 3, title: 'مخلفات اضافه', selectionType: 'multiple', maximumSelections: 5, required: false, active: true, options: [{ title: 'قارچ', price: 20000 }, { title: 'پنیر اضافه', price: 30000 }] }
+    { identifier: 3, title: 'مخلفات اضافه', selectionType: 'multiple', maximumSelections: 5, required: false, active: true, options: [{ title: 'قارچ', price: 20000 }, { title: 'پنیر اضافه', price: 30000 }] },
+    { identifier: 4, title: 'نوع خمیر', selectionType: 'single', maximumSelections: 1, required: true, active: true, options: [{ title: 'خمیر کلاسیک (معمولی)', price: 0 }, { title: 'خمیر نازک و ترد', price: 0 }, { title: 'خمیر ضخیم', price: 0 }] }
   ]);
 
   save(draft: SelectionGroupDraft, identifier?: number): void {
