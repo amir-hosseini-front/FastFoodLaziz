@@ -1,0 +1,18 @@
+<main class="product-page" dir="rtl">
+  <header class="header"><a class="back" routerLink="/menu" aria-label="بازگشت به منو">→</a><a class="brand" routerLink="/">لذیذ <span>♨</span></a><a class="cart" routerLink="/order-review" aria-label="سبد خرید">🛒<b>{{ formatPrice(menu.totalCount) }}</b></a></header>
+  @if (product; as product) {
+    <div class="hero">@if (product.imageUrl) { <img [src]="product.imageUrl" [alt]="product.title"> } @else { <span>{{ product.image }}</span> }</div>
+    <h1>{{ product.title }}</h1><p class="description">{{ product.description }}</p><div class="base-price">از {{ formatPrice(product.price) }} تومان</div>
+    @for (group of groups; track group.identifier) {
+      <fieldset class="group"><div class="group-heading"><div><legend>{{ group.title }}</legend><p>{{ group.selectionType === 'single' ? 'یک گزینه را انتخاب کنید.' : 'می‌توانید چند گزینه را انتخاب کنید.' }}</p></div><span class="badge" [class.required]="group.required">{{ group.required ? 'الزامی' : 'اختیاری' }}</span></div>
+        @for (option of group.options; track $index; let optionIndex = $index) {
+          <label class="option" [class.selected]="isSelected(group, optionIndex)"><input [type]="group.selectionType === 'single' ? 'radio' : 'checkbox'" [name]="'group-' + group.identifier" [checked]="isSelected(group, optionIndex)" [disabled]="optionDisabled(group, option, optionIndex)" (change)="selectOption(group, optionIndex)"><strong>{{ option.title }}</strong>@if (option.price) { <span>+{{ formatPrice(option.price) }} تومان</span> }</label>
+        }
+        @if (attempted && group.required && !selectedOptions[group.identifier]?.length) { <p class="error" role="alert">لطفاً یک گزینه انتخاب کنید.</p> }
+      </fieldset>
+    }
+    <section class="group"><div class="group-heading"><h2>توضیحات سفارش</h2><span class="badge">اختیاری</span></div><textarea [(ngModel)]="note" aria-label="توضیحات سفارش" placeholder="مثلاً: بدون پیاز، کمی تندتر و ..."></textarea></section>
+    <div class="quantity-row"><strong>تعداد</strong><div class="stepper"><button type="button" (click)="quantity = quantity + 1" aria-label="افزایش تعداد">+</button><span>{{ formatPrice(quantity) }}</span><button type="button" (click)="quantity = quantity - 1" [disabled]="quantity <= 1" aria-label="کاهش تعداد">−</button></div></div>
+    <div class="total"><strong>مجموع قیمت</strong><b>{{ formatPrice(unitPrice * quantity) }} تومان</b></div><button class="submit" type="button" (click)="addToCart()">🛒 &nbsp; افزودن به سبد خرید</button>
+  } @else { <p class="missing">محصول پیدا نشد یا دیگر موجود نیست.</p><a routerLink="/menu">بازگشت به منو</a> }
+</main>

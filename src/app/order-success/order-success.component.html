@@ -1,8 +1,35 @@
-<main class="success" dir="rtl">@if (isReady) { @if (order; as completedOrder) {
-  <header><a class="home-icon" routerLink="/" aria-label="خانه">⌂</a><a class="brand" routerLink="/"><img class="brand-mark" src="logo-mark.svg" alt=""><strong>فست فود <b>لذیذ</b></strong></a></header>
-  <div class="illustration"><img src="food-burger.png" alt=""><span class="check">✓</span><span class="drink">🥤</span></div>
-  <h1>سفارش آزمایشی شما ثبت شد!</h1><p class="thanks">ممنون از انتخاب شما ♥</p><p class="notice">این ثبت فقط در مرورگر شماست؛ پرداخت یا سفارشی به رستوران ارسال نشده است.</p>
-  <section class="order-number"><small>شماره سفارش آزمایشی</small><strong dir="ltr">#{{ completedOrder.identifier }}</strong></section>
-  <section class="status"><span>🛵</span><p>وضعیت نمایشی سفارش: <strong>در حال آماده‌سازی</strong></p></section>
-  <a class="primary" routerLink="/">⌂ &nbsp; بازگشت به خانه</a><a class="secondary" routerLink="/profile/orders">▤ &nbsp; مشاهده سفارش‌ها</a>
-} @else { <div class="missing"><p>سفارش آزمایشی پیدا نشد.</p><a routerLink="/profile/orders">مشاهده سفارش‌ها</a></div> } }</main>
+<main class="success" dir="rtl">
+  <header class="header"><a class="brand" routerLink="/" aria-label="لذیذ، صفحه اصلی"><img src="logo-mark.svg" alt=""><strong>لذیذ</strong></a></header>
+  @if (isReady) {
+    @if (order; as completedOrder) {
+      <div class="content">
+        <svg class="illustration" viewBox="0 0 340 220" aria-hidden="true">
+          <ellipse cx="170" cy="188" rx="148" ry="15" fill="#ead7b9" opacity=".45"/>
+          <circle cx="170" cy="105" r="103" fill="#fff0d5"/>
+          <path d="M42 183c-15-7-22-23-18-30 12-2 22 6 28 17-7-20-5-31 1-34 11 6 14 23 13 40Z" fill="#80aa45"/>
+          <path d="M280 183c15-7 22-23 18-30-12-2-22 6-28 17 7-20 5-31-1-34-11 6-14 23-13 40Z" fill="#80aa45"/>
+          <path d="M101 56h133l13 129H88Z" fill="#dd8c28"/>
+          <path d="M101 56h116l-4 129H88Z" fill="#f6b849"/>
+          <path d="M100 56c0-7 5-12 12-12h113c6 0 10 4 10 10v9H100Z" fill="#ffce6a"/>
+          <path d="M115 62h111" stroke="#df9734" stroke-width="3"/>
+          <path d="M137 126c1-18 14-29 30-29s29 11 30 29m-66 4h72m-45-34v-5h18v5" fill="none" stroke="#fff5de" stroke-width="5" stroke-linecap="round"/>
+          <text x="167" y="159" text-anchor="middle" fill="#fff5de" font-size="25" font-weight="bold" font-family="Vazirmatn, Tahoma, sans-serif">لذیذ</text>
+          <path d="M31 155h78l-8 29H39Z" fill="#ed7408"/><path d="M28 154c8-12 20-13 29-10 8-10 21-8 26-3 8-2 19 1 25 13Z" fill="#fff4dc" stroke="#ed8d20" stroke-width="4"/>
+          <path d="M224 166c2-20 17-30 40-30s38 10 40 30Z" fill="#efa421"/><path d="M225 164h78v8h-78z" fill="#72a642"/><path d="M226 172h76v8h-76z" fill="#793b21"/><path d="M228 180h72c0 8-5 10-13 10h-47c-8 0-12-2-12-10Z" fill="#e99a21"/>
+          <path d="M243 150h2m12-5h2m12 4h2m13 2h2" stroke="#fff1c4" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="236" cy="63" r="30" fill="#80b844" stroke="#fffaf0" stroke-width="4"/><path d="m221 63 10 10 20-22" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="m280 38 8-15m-1 30 16-4m-19 21 16 4" fill="none" stroke="#f7a51b" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <h1>سفارش آزمایشی ثبت شد</h1>
+        <p class="description">سفارش شما در این مرورگر ثبت شد و وضعیت نمونهٔ آن در ادامه نمایش داده می‌شود.</p>
+        <section class="order-summary" aria-label="خلاصه سفارش">
+          <div class="summary-row"><span class="summary-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10 6h4M11 18h2"/></svg> شماره سفارش</span><strong class="order-number" dir="ltr">{{ formatIdentifier(completedOrder.identifier) }}</strong></div>
+          <div class="summary-row"><span class="summary-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h12v11H2zM14 9h4l4 4v3h-2M14 16h-4"/><circle cx="7" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg> روش دریافت</span><strong>{{ receiptLabel(completedOrder.receiptMethod) }}</strong></div>
+          <div class="summary-row"><span class="summary-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> وضعیت سفارش</span><strong class="status"><span aria-hidden="true"></span>{{ statusLabel(completedOrder.status) }}</strong></div>
+        </section>
+        <p class="notice">این سفارش به رستوران ارسال نشده و پرداختی انجام نشده است.</p>
+        <nav class="actions" aria-label="اقدامات سفارش"><a class="primary" [routerLink]="['/profile/orders', completedOrder.identifier]"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> پیگیری سفارش نمونه</a><a class="secondary" routerLink="/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v10h5v-6h4v6h5V10"/></svg> بازگشت به خانه</a></nav>
+      </div>
+    } @else { <div class="missing"><p>سفارش آزمایشی پیدا نشد.</p><a routerLink="/profile/orders">مشاهده سفارش‌ها</a></div> }
+  }
+</main>

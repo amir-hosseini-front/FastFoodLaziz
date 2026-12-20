@@ -17,6 +17,7 @@ import { AdminDiscountsComponent } from './admin-discounts/admin-discounts.compo
 import { AdminReportsComponent } from './admin-reports/admin-reports.component';
 import { AdminSettingsComponent } from './admin-settings/admin-settings.component';
 import { AdminRolesComponent } from './admin-roles/admin-roles.component';
+import { ProductDetailsComponent } from './product-details/product-details.component';
 
 export const routes: Routes = [
   { path: 'admin', component: AdminDashboardComponent },
@@ -33,6 +34,7 @@ export const routes: Routes = [
   { path: 'admin/roles', component: AdminRolesComponent },
   { path: '', component: MenuComponent, data: { page: 'home' } },
   { path: 'menu', component: MenuComponent, data: { page: 'menu' } },
+  { path: 'products/:identifier', component: ProductDetailsComponent },
   { path: 'extras', component: MenuComponent, data: { page: 'extras' } },
   { path: 'authentication', component: AuthenticationComponent },
   { path: 'order-review', component: OrderReviewComponent },

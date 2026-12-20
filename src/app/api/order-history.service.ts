@@ -2,8 +2,8 @@ import { isPlatformBrowser } from '@angular/common';
 import { Injectable, PLATFORM_ID, inject, signal } from '@angular/core';
 
 export type OrderStatus = 'preparing' | 'delivery' | 'delivered' | 'cancelled';
-export interface SampleOrderItem { productIdentifier: string; title: string; quantity: number; price: number; image: string; }
-export interface SampleOrder { identifier: string; date: string; time: string; status: OrderStatus; address: string; items: SampleOrderItem[]; deliveryFee?: number; }
+export interface SampleOrderItem { productIdentifier: string; title: string; quantity: number; price: number; image: string; imageUrl?: string; selections?: { group: string; option: string; price: number }[]; note?: string; }
+export interface SampleOrder { identifier: string; date: string; time: string; status: OrderStatus; address: string; items: SampleOrderItem[]; deliveryFee?: number; discountAmount?: number; discountCode?: string; receiptMethod?: 'delivery' | 'takeaway' | 'dine-in'; }
 
 @Injectable({ providedIn: 'root' })
 export class OrderHistoryService {
@@ -27,7 +27,7 @@ export class OrderHistoryService {
   }
 
   add(order: SampleOrder): void { this.orders.update(orders => [order, ...orders]); this.persist(); }
-  total(order: SampleOrder): number { return order.items.reduce((total, item) => total + item.price * item.quantity, 0) + (order.deliveryFee ?? 0); }
+  total(order: SampleOrder): number { return order.items.reduce((total, item) => total + item.price * item.quantity, 0) + (order.deliveryFee ?? 0) - (order.discountAmount ?? 0); }
   cancel(identifier: string): void { this.orders.update(orders => orders.map(order => order.identifier === identifier && order.status === 'preparing' ? { ...order, status: 'cancelled' } : order)); this.persist(); }
   private persist(): void {
     if (!this.activePhoneNumber || !isPlatformBrowser(this.platformIdentifier)) return;
