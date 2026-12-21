@@ -1,12 +1,16 @@
 import { isPlatformBrowser } from '@angular/common';
 import { Injectable, PLATFORM_ID, inject } from '@angular/core';
 
-export interface CustomerAddress { identifier: string; title: string; address: string; description: string; isDefault: boolean; }
+export interface CustomerAddress { identifier: string; title: string; address: string; description: string; isDefault: boolean; buildingNumber?: string; unit?: string; }
 
 @Injectable({ providedIn: 'root' })
 export class ProfileService {
   private readonly platformIdentifier = inject(PLATFORM_ID);
   private readonly memoryAddresses: Record<string, CustomerAddress[]> = {};
+
+  formatAddress(address: CustomerAddress): string {
+    return [address.address, address.buildingNumber ? `پلاک ${address.buildingNumber}` : '', address.unit ? `واحد ${address.unit}` : ''].filter(Boolean).join('، ');
+  }
 
   sampleAddresses(): CustomerAddress[] {
     return [
