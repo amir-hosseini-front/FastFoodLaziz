@@ -7,8 +7,10 @@ import { HomeHeroComponent } from './home-hero/home-hero.component';
 import { HomeCategoriesComponent } from './home-categories/home-categories.component';
 import { HomeProductCardComponent } from './home-product-card/home-product-card.component';
 import { HomeNavigationComponent } from './home-navigation/home-navigation.component';
+import { EmptyStateComponent } from '../empty-state/empty-state.component';
+import { CartIconComponent } from '../cart-icon/cart-icon.component';
 
-@Component({ selector: 'app-menu', imports: [CommonModule, RouterLink, HomeHeaderComponent, HomeHeroComponent, HomeCategoriesComponent, HomeProductCardComponent, HomeNavigationComponent], templateUrl: './menu.component.html', styleUrl: './menu.component.css' })
+@Component({ selector: 'app-menu', imports: [CommonModule, RouterLink, HomeHeaderComponent, HomeHeroComponent, HomeCategoriesComponent, HomeProductCardComponent, HomeNavigationComponent, EmptyStateComponent, CartIconComponent], templateUrl: './menu.component.html', styleUrl: './menu.component.css' })
 export class MenuComponent {
   readonly menu = inject(MenuService);
   readonly route = inject(ActivatedRoute);

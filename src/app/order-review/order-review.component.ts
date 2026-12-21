@@ -7,14 +7,17 @@ import { AdminDiscountsService } from '../api/admin-discounts.service';
 import { MenuService } from '../api/menu.service';
 import { OrderHistoryService, SampleOrder } from '../api/order-history.service';
 import { CustomerAddress, ProfileService } from '../api/profile.service';
+import { EmptyStateComponent } from '../empty-state/empty-state.component';
+import { CartIconComponent } from '../cart-icon/cart-icon.component';
+import { HomeNavigationComponent } from '../menu/home-navigation/home-navigation.component';
 
-@Component({ selector: 'app-order-review', imports: [FormsModule, RouterLink], templateUrl: './order-review.component.html', styleUrl: './order-review.component.css' })
+@Component({ selector: 'app-order-review', imports: [FormsModule, RouterLink, EmptyStateComponent, HomeNavigationComponent, CartIconComponent], templateUrl: './order-review.component.html', styleUrl: './order-review.component.css' })
 export class OrderReviewComponent implements OnInit {
   readonly menu = inject(MenuService);
   private readonly authentication = inject(AuthenticationService);
   private readonly history = inject(OrderHistoryService);
   private readonly discounts = inject(AdminDiscountsService);
-  private readonly profile = inject(ProfileService);
+  readonly profile = inject(ProfileService);
   private readonly router = inject(Router);
   private readonly platformIdentifier = inject(PLATFORM_ID);
   readonly deliveryFee = 30000;
@@ -72,7 +75,7 @@ export class OrderReviewComponent implements OnInit {
       identifier: String(Date.now()),
       date: new Intl.DateTimeFormat('fa-IR', { year: 'numeric', month: 'long', day: 'numeric' }).format(now),
       time: new Intl.DateTimeFormat('fa-IR', { hour: '2-digit', minute: '2-digit', hour12: false }).format(now),
-      status: 'preparing', address: this.receiptMethod === 'delivery' ? address!.address : (this.receiptMethod === 'takeaway' ? 'بیرون‌بر' : 'حضوری'), deliveryFee: this.applicableDeliveryFee,
+      status: 'preparing', address: this.receiptMethod === 'delivery' ? [this.profile.formatAddress(address!), address!.description && address!.description !== 'آدرس نمونه' ? `توضیحات پیک: ${address!.description}` : ''].filter(Boolean).join('، ') : (this.receiptMethod === 'takeaway' ? 'بیرون‌بر' : 'حضوری'), deliveryFee: this.applicableDeliveryFee,
       receiptMethod: this.receiptMethod, discountAmount: this.discountQuote.amount, discountCode: this.appliedDiscountCode,
       items: this.selectedProducts.map(item => ({ productIdentifier: item.productIdentifier, title: item.product.title, quantity: item.quantity, price: item.unitPrice, image: item.product.image, imageUrl: item.product.imageUrl, selections: item.selections, note: item.note }))
     };

@@ -4,8 +4,9 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { SelectionGroup, SelectionOption } from '../api/admin-selection-groups.service';
 import { CartSelection, MenuService } from '../api/menu.service';
+import { CartIconComponent } from '../cart-icon/cart-icon.component';
 
-@Component({ selector: 'app-product-details', imports: [FormsModule, RouterLink], templateUrl: './product-details.component.html', styleUrl: './product-details.component.css' })
+@Component({ selector: 'app-product-details', imports: [FormsModule, RouterLink, CartIconComponent], templateUrl: './product-details.component.html', styleUrl: './product-details.component.css' })
 export class ProductDetailsComponent {
   readonly menu = inject(MenuService);
   private readonly route = inject(ActivatedRoute);
@@ -15,7 +16,9 @@ export class ProductDetailsComponent {
   readonly identifier = this.route.snapshot.paramMap.get('identifier') ?? '';
   readonly product = this.menu.products.find(item => item.identifier === this.identifier);
   readonly groups = this.menu.groupsForProduct(this.identifier);
-  readonly selectedOptions: Partial<Record<number, number[]>> = {};
+  readonly selectedOptions: Partial<Record<number, number[]>> = Object.fromEntries(
+    this.groups.filter(group => group.required && group.options.length > 0).map(group => [group.identifier, [0]])
+  );
   quantity = 1;
   note = '';
   attempted = false;

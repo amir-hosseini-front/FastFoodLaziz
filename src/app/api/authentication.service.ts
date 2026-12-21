@@ -1,7 +1,7 @@
 import { isPlatformBrowser } from '@angular/common';
 import { Injectable, PLATFORM_ID, inject, signal } from '@angular/core';
 
-export interface MockCustomer { phoneNumber: string; name: string; birthDate?: string; gender?: string; }
+export interface MockCustomer { phoneNumber: string; name: string; birthDate?: string; gender?: string; firstName?: string; lastName?: string; email?: string; }
 
 @Injectable({ providedIn: 'root' })
 export class AuthenticationService {

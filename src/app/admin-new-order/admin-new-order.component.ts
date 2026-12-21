@@ -4,6 +4,7 @@ import { AdminSelectionGroupsService } from '../api/admin-selection-groups.servi
 import { AdminNewOrderService, OrderSelection } from '../api/admin-new-order.service';
 import { AdminDiscountsService } from '../api/admin-discounts.service';
 import { AdminIconsComponent } from '../admin-dashboard/admin-icons/admin-icons.component';
+import { CartIconComponent } from '../cart-icon/cart-icon.component';
 import { AdminSidebarComponent } from '../admin-dashboard/admin-sidebar/admin-sidebar.component';
 import { AdminMobileHeaderComponent } from '../admin-dashboard/admin-mobile-header/admin-mobile-header.component';
 import { OrderCatalogComponent } from './order-catalog/order-catalog.component';
@@ -12,7 +13,7 @@ import { OrderProductOptionsComponent } from './order-product-options/order-prod
 
 @Component({
   selector: 'app-admin-new-order',
-  imports: [AdminIconsComponent, AdminSidebarComponent, AdminMobileHeaderComponent, OrderCatalogComponent, OrderCartComponent, OrderProductOptionsComponent],
+  imports: [AdminIconsComponent, AdminSidebarComponent, AdminMobileHeaderComponent, OrderCatalogComponent, OrderCartComponent, OrderProductOptionsComponent, CartIconComponent],
   templateUrl: './admin-new-order.component.html',
   styleUrl: './admin-new-order.component.css'
 })

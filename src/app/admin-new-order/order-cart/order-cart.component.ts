@@ -1,11 +1,12 @@
 import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { CartIconComponent } from '../../cart-icon/cart-icon.component';
 import { AdminNewOrderService, AdminOrderDetails } from '../../api/admin-new-order.service';
 import { AdminDiscountsService } from '../../api/admin-discounts.service';
 
 @Component({
   selector: 'app-order-cart',
-  imports: [FormsModule],
+  imports: [FormsModule, CartIconComponent],
   templateUrl: './order-cart.component.html',
   styleUrl: './order-cart.component.css'
 })
