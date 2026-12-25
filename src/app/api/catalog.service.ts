@@ -11,11 +11,11 @@ export class CatalogService {
     { identifier: 4, title: 'مخلفات', description: 'مخلفات خوشمزه', productCount: 0, active: true, image: '', emoji: '🍟', group: 'extra' }
   ]);
   private readonly productRecords = signal<AdminProduct[]>([
-    { identifier: 1, title: 'برگر کلاسیک', categoryIdentifier: 1, price: 219000, description: 'برگر خوش‌طعم با سبزیجات تازه', active: true, image: 'food-burger-warm.png', selectionGroupIdentifiers: [2, 3] },
-    { identifier: 2, title: 'چیزبرگر', categoryIdentifier: 1, price: 249000, description: 'برگر با پنیر چدار', active: true, image: 'food-burger-warm.png', selectionGroupIdentifiers: [2, 3] },
-    { identifier: 3, title: 'برگر دوبل', categoryIdentifier: 1, price: 349000, description: 'دوبل برگر مخصوص', active: true, image: 'food-burger-warm.png', selectionGroupIdentifiers: [2, 3] },
-    { identifier: 4, title: 'پیتزا پپرونی', categoryIdentifier: 2, price: 459000, description: 'خمیر تازه، پنیر موزارلا، پپرونی و سس مخصوص', active: true, image: 'food-pepperoni.png', selectionGroupIdentifiers: [1, 4, 3] },
-    { identifier: 5, title: 'پیتزا مارگاریتا', categoryIdentifier: 2, price: 399000, description: 'خمیر تازه، پنیر موزارلا، گوجه تازه و ریحان', active: true, image: '', selectionGroupIdentifiers: [1, 4, 3] },
+    { identifier: 1, title: 'برگر کلاسیک', categoryIdentifier: 1, price: 219000, description: 'برگر خوش‌طعم با سبزیجات تازه', active: true, image: 'food-burger-warm.png', selectionGroupIdentifiers: [2] },
+    { identifier: 2, title: 'چیزبرگر', categoryIdentifier: 1, price: 249000, description: 'برگر با پنیر چدار', active: true, image: 'food-burger-warm.png', selectionGroupIdentifiers: [2] },
+    { identifier: 3, title: 'برگر دوبل', categoryIdentifier: 1, price: 349000, description: 'دوبل برگر مخصوص', active: true, image: 'food-burger-warm.png', selectionGroupIdentifiers: [2] },
+    { identifier: 4, title: 'پیتزا پپرونی', categoryIdentifier: 2, price: 459000, description: 'خمیر تازه، پنیر موزارلا، پپرونی و سس مخصوص', active: true, image: 'food-pepperoni.png', selectionGroupIdentifiers: [1, 4] },
+    { identifier: 5, title: 'پیتزا مارگاریتا', categoryIdentifier: 2, price: 399000, description: 'خمیر تازه، پنیر موزارلا، گوجه تازه و ریحان', active: true, image: '', selectionGroupIdentifiers: [1, 4] },
     { identifier: 6, title: 'سیب‌زمینی مخصوص', categoryIdentifier: 4, price: 119000, description: 'سیب‌زمینی طلایی و ترد با ادویه لذیذ', active: true, image: 'food-fries.png', selectionGroupIdentifiers: [] },
     { identifier: 7, title: 'نوشابه', categoryIdentifier: 3, price: 49000, description: 'نوشابه خنک', active: true, image: '', selectionGroupIdentifiers: [] }
   ]);

@@ -1,0 +1,66 @@
+<div class="admin-shell" dir="rtl">
+  <app-admin-icons />
+  @if (menuOpen) { <button type="button" class="menu-backdrop" aria-label="بستن منو" (click)="menuOpen = false"></button> }
+  <app-admin-sidebar [menuOpen]="menuOpen" />
+  <div class="main-area">
+    <app-admin-mobile-header [menuOpen]="menuOpen" (menuToggle)="menuOpen = !menuOpen" />
+    <main class="content">
+      <header class="page-heading"><div><span class="eyebrow">مدیریت مالی</span><h1>حسابداری</h1><p>نگاهی روشن به وضعیت مالی فست‌فود</p></div><label class="period-select"><span class="sr-only">بازه زمانی</span><select [ngModel]="period()" (ngModelChange)="setPeriod($event)"><option [ngValue]="1">امروز</option><option [ngValue]="7">هفته اخیر</option><option [ngValue]="30">ماه اخیر</option><option [ngValue]="365">سال اخیر</option></select></label></header>
+      <nav class="section-tabs" aria-label="بخش‌های حسابداری">@for (section of sections; track section.value) { <button type="button" [class.active]="activeSection() === section.value" [attr.aria-current]="activeSection() === section.value ? 'page' : null" (click)="activeSection.set(section.value)">{{ section.label }}</button> }</nav>
+      @if (activeSection() === 'overview') {
+        <section class="overview" aria-label="خلاصه مالی">
+          <div class="stats">
+            <article class="stat"><span class="stat-icon orange">↗</span><span class="stat-name">فروش</span><strong>{{ formatAmount(salesTotal()) }} <small>تومان</small></strong><span class="stat-note">مجموع سفارش‌های پرداخت‌شده</span></article>
+            <article class="stat"><span class="stat-icon amber">＋</span><span class="stat-name">درآمد متفرقه</span><strong>{{ formatAmount(otherIncomeTotal()) }} <small>تومان</small></strong><span class="stat-note">دریافتی خارج از سفارش‌ها</span></article>
+            <article class="stat"><span class="stat-icon coral">↙</span><span class="stat-name">هزینه‌ها</span><strong>{{ formatAmount(expenseTotal()) }} <small>تومان</small></strong><span class="stat-note">خرید مواد و هزینه‌های متفرقه</span></article>
+            <article class="stat balance-stat"><span class="stat-icon green">◈</span><span class="stat-name">مانده</span><strong>{{ formatAmount(salesTotal() + otherIncomeTotal() - expenseTotal()) }} <small>تومان</small></strong><span class="stat-note">دریافتی‌ها منهای هزینه‌ها</span></article>
+          </div>
+        </section>
+        <div class="heading-actions"><button type="button" class="primary-button" (click)="openIncomeForm()">＋ ثبت درآمد متفرقه</button><button type="button" class="outline-button" (click)="openExpenseForm()">＋ ثبت هزینه متفرقه</button></div>
+        <div class="dashboard-grid">
+          <section class="panel transactions"><div class="section-heading"><div><h2>آخرین تراکنش‌ها</h2><p>فروش، هزینه و درآمد متفرقه در بازه انتخاب‌شده</p></div></div>
+            <div class="table-wrap"><table><thead><tr><th>تاریخ و ساعت</th><th>شرح</th><th>نوع</th><th>روش دریافت</th><th>مبلغ</th></tr></thead><tbody>
+              @for (transaction of transactions(); track $index) { <tr><td><span dir="ltr">{{ formatPersianDate(transaction.date) }}</span> {{ transaction.time }}</td><td>{{ transaction.title }}</td><td><span class="type-badge" [class.expense-badge]="transaction.amount < 0">{{ transaction.type }}</span></td><td>{{ transaction.payment }}</td><td class="amount" [class.outgoing]="transaction.amount < 0">{{ transaction.amount < 0 ? '−' : '+' }} {{ formatAmount(transaction.amount < 0 ? -transaction.amount : transaction.amount) }} <small>تومان</small></td></tr> } @empty { <tr><td colspan="5" class="empty-table">در این بازه تراکنشی ثبت نشده است.</td></tr> }
+            </tbody></table></div>
+          </section>
+          <section class="panel payment-panel"><div class="section-heading"><div><h2>دریافتی بر اساس روش پرداخت</h2><p>شامل فروش و درآمد متفرقه</p></div></div><div class="payment-content"><div class="donut" [style.background]="paymentChart()"><div><strong>{{ formatAmount(salesTotal() + otherIncomeTotal()) }}</strong><small>تومان دریافتی</small></div></div><div class="payment-breakdown"><div class="payment-row"><span><i class="dot cash-dot"></i>نقدی</span><b>{{ formatAmount(cashTotal()) }} تومان</b></div><div class="payment-row"><span><i class="dot card-dot"></i>کارت‌خوان</span><b>{{ formatAmount(paymentTotal('card')) }} تومان</b></div><div class="payment-row"><span><i class="dot online-dot"></i>آنلاین</span><b>{{ formatAmount(paymentTotal('online')) }} تومان</b></div></div></div></section>
+        </div>
+      }
+      <div [hidden]="activeSection() === 'overview' || activeSection() === 'profit'"><app-ingredient-management [section]="activeSection() === 'purchases' ? 'purchases' : activeSection() === 'recipes' ? 'recipes' : 'ingredients'" /></div>
+      @if (activeSection() === 'profit') {
+        <section class="panel report"><div class="section-heading"><div><h2>گزارش سود ناخالص</h2><p>فروش‌های پرداخت‌شده در بازه انتخاب‌شده</p></div></div><div class="report-summary"><span>سود سفارش‌های دارای هزینه مشخص</span><strong>{{ formatAmount(knownProfit()) }} تومان</strong></div><p class="report-note">{{ formatAmount(unknownProfitCount()) }} سفارش هزینه مواد نامشخص دارد و در مبلغ بالا لحاظ نشده است. هزینه‌های عمومی در سود ناخالص محاسبه نمی‌شوند.</p>
+          <div class="table-wrap"><table><thead><tr><th>شماره سفارش</th><th>تاریخ</th><th>فروش</th><th>هزینه مواد در زمان پرداخت</th><th>سود ناخالص تقریبی</th></tr></thead><tbody>@for (sale of periodSales(); track sale.source + sale.orderIdentifier) { <tr><td>{{ sale.orderIdentifier }}</td><td>{{ formatSaleDate(sale.paidAt) }}</td><td>{{ formatAmount(sale.amount) }} تومان</td><td>{{ sale.ingredientCost == null ? 'نامشخص' : formatAmount(sale.ingredientCost) + ' تومان' }}</td><td>{{ sale.ingredientCost == null ? 'نامشخص' : formatAmount(sale.amount - sale.ingredientCost) + ' تومان' }}</td></tr> } @empty { <tr><td colspan="5" class="empty-table">در این بازه فروشی ثبت نشده است.</td></tr> }</tbody></table></div>
+        </section>
+        <section class="panel report"><div class="section-heading"><div><h2>بهای فعلی هر محصول</h2><p>بر اساس دستور تهیه و میانگین قیمت فعلی مواد</p></div></div><div class="table-wrap"><table><thead><tr><th>محصول</th><th>قیمت فروش</th><th>هزینه مواد هر عدد</th><th>سود ناخالص تقریبی هر عدد</th></tr></thead><tbody>@for (product of products.products(); track product.identifier) { <tr><td>{{ product.title }}</td><td>{{ formatAmount(product.price) }} تومان</td><td>{{ ingredients.recipeCost(product.identifier) === null ? 'نامشخص' : formatAmount(ingredients.recipeCost(product.identifier)!) + ' تومان' }}</td><td>{{ ingredients.recipeCost(product.identifier) === null ? 'نامشخص' : formatAmount(product.price - ingredients.recipeCost(product.identifier)!) + ' تومان' }}</td></tr> }</tbody></table></div><p class="report-note">قیمت گزینه‌های اضافی و هزینه‌های عمومی در این برآورد لحاظ نشده‌اند.</p></section>
+      }
+      <p class="mock-note">هفته، ماه و سال اخیر به‌ترتیب شامل ۷، ۳۰ و ۳۶۵ روز تا امروز هستند. اطلاعات این نسخه موقت است و با تازه‌سازی پاک می‌شود؛ پرداخت آنلاین واقعی متصل نیست.</p>
+    </main>
+  </div>
+</div>
+@if (incomeFormOpen) {
+  <div class="dialog-backdrop" (click)="incomeFormOpen = false"><section class="expense-dialog" role="dialog" aria-modal="true" aria-labelledby="income-title" dir="rtl" (click)="$event.stopPropagation()">
+    <div class="dialog-heading"><div><h2 id="income-title">ثبت درآمد متفرقه</h2><p>دریافتی خارج از سفارش‌ها را وارد کنید.</p></div><button type="button" class="close-button" aria-label="بستن" (click)="incomeFormOpen = false">×</button></div>
+    <form (ngSubmit)="saveIncome()" novalidate>
+      <label for="income-name">عنوان درآمد <span>*</span></label><input id="income-name" name="incomeTitle" [(ngModel)]="incomeTitle" placeholder="مثلاً فروش ضایعات" required>
+      <label for="income-amount">مبلغ (تومان) <span>*</span></label><input id="income-amount" name="incomeAmount" type="number" min="1" step="1" [(ngModel)]="incomeAmount" required>
+      <label for="income-date">تاریخ شمسی <span>*</span></label><input id="income-date" name="incomeDate" type="text" inputmode="numeric" dir="ltr" [(ngModel)]="incomeDate" aria-describedby="income-date-hint" required><small id="income-date-hint" class="date-hint">به صورت سال/ماه/روز وارد کنید؛ مثلاً ۱۴۰۵/۰۱/۰۱.</small>
+      <label for="income-method">روش دریافت <span>*</span></label><select id="income-method" name="incomePaymentMethod" [(ngModel)]="incomePaymentMethod"><option value="cash">نقدی</option><option value="card">کارت‌خوان</option><option value="online">آنلاین</option></select>
+      <label for="income-description">توضیحات <small>(اختیاری)</small></label><textarea id="income-description" name="incomeDescription" [(ngModel)]="incomeDescription" rows="3"></textarea>
+      @if (incomeFormError) { <p class="form-error" role="alert">{{ incomeFormError }}</p> }
+      <div class="dialog-actions"><button type="button" class="secondary-button" (click)="incomeFormOpen = false">انصراف</button><button type="submit" class="primary-button">ثبت درآمد</button></div>
+    </form>
+  </section></div>
+}
+@if (expenseFormOpen) {
+  <div class="dialog-backdrop" (click)="expenseFormOpen = false"><section class="expense-dialog" role="dialog" aria-modal="true" aria-labelledby="expense-title" dir="rtl" (click)="$event.stopPropagation()">
+    <div class="dialog-heading"><div><h2 id="expense-title">ثبت هزینه متفرقه</h2><p>هزینه‌هایی مانند اجاره، حقوق یا قبض را وارد کنید. خرید مواد اولیه را از بخش ثبت خرید مواد وارد کنید.</p></div><button type="button" class="close-button" aria-label="بستن" (click)="expenseFormOpen = false">×</button></div>
+    <form (ngSubmit)="saveExpense()" novalidate>
+      <label for="product-name">عنوان هزینه <span>*</span></label><input id="product-name" name="productName" [(ngModel)]="productName" placeholder="مثلاً اجاره یا قبض برق" required>
+      <label for="expense-amount">مبلغ (تومان) <span>*</span></label><input id="expense-amount" name="amount" type="number" min="1" step="1" [(ngModel)]="amount" placeholder="مبلغ را وارد کنید" required>
+      <label for="expense-date">تاریخ شمسی <span>*</span></label><input id="expense-date" name="expenseDate" type="text" inputmode="numeric" dir="ltr" [(ngModel)]="expenseDate" placeholder="۱۴۰۵/۰۱/۰۱" aria-describedby="expense-date-hint" required><small id="expense-date-hint" class="date-hint">به صورت سال/ماه/روز وارد کنید؛ مثلاً ۱۴۰۵/۰۱/۰۱.</small>
+      <label for="expense-description">توضیحات <small>(اختیاری)</small></label><textarea id="expense-description" name="description" [(ngModel)]="description" rows="3" placeholder="توضیحات تکمیلی را وارد کنید"></textarea>
+      @if (formError) { <p class="form-error" role="alert">{{ formError }}</p> }
+      <div class="dialog-actions"><button type="button" class="secondary-button" (click)="expenseFormOpen = false">انصراف</button><button type="submit" class="primary-button">ثبت هزینه متفرقه</button></div>
+    </form>
+  </section></div>
+}

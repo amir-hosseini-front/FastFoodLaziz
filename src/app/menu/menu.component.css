@@ -1,4 +1,5 @@
 :host { display: block; }
+.menu-categories::-webkit-scrollbar { display: none; }
 .app-shell { position: relative; max-width: 480px; min-height: 100dvh; margin: auto; background: #faf9fe; box-shadow: 0 0 40px #34205a18; padding-bottom: 110px; overflow: hidden; }
 a { color: inherit; text-decoration: none; }
 button { border: 0; color: inherit; background: none; }

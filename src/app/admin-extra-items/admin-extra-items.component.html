@@ -1,0 +1,43 @@
+<div class="admin-shell" dir="rtl">
+  <app-admin-icons />
+  @if (menuOpen) { <button class="menu-backdrop" type="button" aria-label="بستن منو" (click)="menuOpen = false"></button> }
+  <app-admin-sidebar [menuOpen]="menuOpen" />
+  <div class="main-area">
+    <app-admin-mobile-header [menuOpen]="menuOpen" (menuToggle)="menuOpen = !menuOpen" />
+    <main class="content">
+      <header><h1>مخلفات اضافه</h1><p>مخلفات و قیمت آن‌ها را تعریف کنید و به محصولات دلخواه اختصاص دهید.</p></header>
+      <button class="primary" type="button" (click)="openForm()">＋ افزودن مخلفات</button>
+      <label class="search"><span>⌕</span><input type="search" placeholder="جستجو در مخلفات..." aria-label="جستجو در مخلفات" [ngModel]="search()" (ngModelChange)="search.set($event)"></label>
+      <div class="table-wrapper"><table><thead><tr><th>نام مخلفات</th><th>قیمت</th><th>محصولات</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody>
+        @for (item of extraItems.items(); track item.identifier) {
+          @if (item.title.includes(search().trim())) {
+            <tr><td><strong>{{ item.title }}</strong></td><td>{{ item.price.toLocaleString('fa-IR') }} تومان</td><td>{{ productNames(item) }}</td><td>{{ item.active ? 'فعال' : 'غیرفعال' }}</td><td><div class="actions"><button type="button" (click)="openForm(item)">ویرایش</button><button type="button" class="danger" (click)="itemToRemove = item">حذف</button></div></td></tr>
+          }
+        } @empty { <tr><td colspan="5">هنوز مخلفاتی ثبت نشده است.</td></tr> }
+      </tbody></table></div>
+      <p class="mock-note">داده‌ها نمونه هستند و با بارگذاری دوباره صفحه بازنشانی می‌شوند.</p>
+    </main>
+  </div>
+  @if (formOpen) {
+    <div class="drawer-backdrop" (click)="formOpen = false"></div>
+    <section class="drawer" role="dialog" aria-modal="true" aria-labelledby="extra-form-title">
+      <header><h2 id="extra-form-title">{{ editingItem ? 'ویرایش مخلفات' : 'افزودن مخلفات' }}</h2><button type="button" class="close" aria-label="بستن" (click)="formOpen = false">×</button></header>
+      <form (ngSubmit)="save()">
+        <div class="drawer-fields">
+        <label>نام مخلفات <input name="title" [(ngModel)]="draft.title" required maxlength="100"></label>
+        <label>قیمت (تومان) <input name="price" type="number" [(ngModel)]="draft.price" required min="0"></label>
+        <label class="check"><input name="active" type="checkbox" [(ngModel)]="draft.active"> فعال</label>
+        <fieldset><legend>محصولات مرتبط</legend><p>این مخلفات برای محصولات انتخاب‌شده نمایش داده می‌شود.</p><div class="products">
+          @for (product of products.products(); track product.identifier) {
+            <label class="check"><input type="checkbox" [checked]="draft.productIdentifiers.includes(product.identifier)" (change)="toggleProduct(product.identifier, $event)"> {{ product.title }}{{ product.active ? '' : ' (غیرفعال)' }}</label>
+          } @empty { <p>محصولی وجود ندارد.</p> }
+        </div></fieldset>
+        </div>
+        <footer><button class="primary" type="submit">ذخیره مخلفات</button></footer>
+      </form>
+    </section>
+  }
+  @if (itemToRemove) {
+    <div class="overlay"><section class="dialog confirm" role="alertdialog" aria-modal="true" aria-labelledby="delete-extra-title"><h2 id="delete-extra-title">حذف مخلفات</h2><p>«{{ itemToRemove.title }}» از همه محصولات حذف شود؟</p><div class="form-actions"><button type="button" class="delete" (click)="remove()">حذف</button><button type="button" class="secondary" (click)="itemToRemove = null">انصراف</button></div></section></div>
+  }
+</div>

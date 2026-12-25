@@ -1,6 +1,7 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { CatalogService } from './catalog.service';
 import { AdminSelectionGroupsService, SelectionGroup } from './admin-selection-groups.service';
+import { AdminExtraItemsService } from './admin-extra-items.service';
 
 export interface MenuCategory { identifier: string; title: string; image: string; imageUrl?: string; group: 'main' | 'extra'; }
 export interface MenuProduct { identifier: string; category: string; title: string; description: string; price: number; image: string; imageUrl?: string; }
@@ -11,6 +12,7 @@ export interface CartItem { identifier: string; productIdentifier: string; quant
 export class MenuService {
   private readonly catalog = inject(CatalogService);
   private readonly selectionGroups = inject(AdminSelectionGroupsService);
+  private readonly extraItems = inject(AdminExtraItemsService);
   private readonly visibleCategories = computed<MenuCategory[]>(() => this.catalog.categories().filter(category => category.active).map(category => ({ identifier: String(category.identifier), title: category.title, image: category.emoji, imageUrl: category.image || undefined, group: category.group ?? 'main' })));
   private readonly visibleProducts = computed<MenuProduct[]>(() => this.catalog.products().filter(product => product.active).flatMap(product => {
     const category = this.visibleCategories().find(item => item.identifier === String(product.categoryIdentifier));
@@ -22,7 +24,10 @@ export class MenuService {
   get products(): MenuProduct[] { return this.visibleProducts(); }
   groupsForProduct(identifier: string): SelectionGroup[] {
     const product = this.catalog.products().find(item => String(item.identifier) === identifier);
-    return (product?.selectionGroupIdentifiers ?? []).flatMap(groupIdentifier => this.selectionGroups.groups().filter(group => group.active && group.identifier === groupIdentifier));
+    if (!product) return [];
+    const groups = product.selectionGroupIdentifiers.flatMap(groupIdentifier => this.selectionGroups.groups().filter(group => group.active && group.identifier === groupIdentifier));
+    const extras = this.extraItems.groupForProduct(product.identifier);
+    return extras ? [...groups, extras] : groups;
   }
   quantity(identifier: string): number { return this.cartItems().filter(item => item.productIdentifier === identifier).reduce((total, item) => total + item.quantity, 0); }
   addToCart(productIdentifier: string, quantity: number, selections: CartSelection[], note: string): void {

@@ -12,6 +12,6 @@ export class AdminSidebarComponent {
   @Input() menuOpen = false;
   readonly navigation = adminNavigation;
   private readonly router = inject(Router);
-  productsOpen = ['/admin/selection-groups', '/admin/products'].some(path => this.router.url.startsWith(path));
+  productsOpen = ['/admin/selection-groups', '/admin/products', '/admin/extra-items'].some(path => this.router.url.startsWith(path));
 }
 

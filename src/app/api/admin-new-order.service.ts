@@ -1,13 +1,17 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { AdminProduct } from './admin-products.service';
+import { AccountingPaymentMethod, AdminAccountingService } from './admin-accounting.service';
+import { AdminIngredientsService } from './admin-ingredients.service';
 
 export interface OrderSelection { group: string; option: string; price: number; }
 export interface AdminOrderItem { identifier: number; product: AdminProduct; selections: OrderSelection[]; quantity: number; }
 export interface AdminOrderDetails { orderType: 'dine-in' | 'takeaway' | 'delivery'; customer: string; phone: string; address: string; }
-export interface MockAdminOrder { identifier: number; details: AdminOrderDetails; items: AdminOrderItem[]; total: number; createdAt: number; discount: { code: string; amount: number } | null; }
+export interface MockAdminOrder { identifier: number; details: AdminOrderDetails; items: AdminOrderItem[]; total: number; createdAt: number; discount: { code: string; amount: number } | null; paymentMethod?: AccountingPaymentMethod | null; }
 
 @Injectable({ providedIn: 'root' })
 export class AdminNewOrderService {
+  private readonly accounting = inject(AdminAccountingService);
+  private readonly ingredients = inject(AdminIngredientsService);
   readonly items = signal<AdminOrderItem[]>([]);
   readonly appliedDiscountCode = signal('');
   readonly orders = signal<MockAdminOrder[]>([]);
@@ -36,9 +40,22 @@ export class AdminNewOrderService {
 
   remove(identifier: number): void { this.items.update(items => items.filter(item => item.identifier !== identifier)); }
 
-  submit(details: AdminOrderDetails, total: number, discount: { code: string; amount: number } | null = null): void {
+  recordPayment(identifier: number, paymentMethod: 'cash' | 'card'): void {
+    const order = this.orders().find(entry => entry.identifier === identifier);
+    if (!order || order.paymentMethod) return;
+    this.orders.update(orders => orders.map(entry => entry.identifier === identifier ? { ...entry, paymentMethod } : entry));
+    const ingredientCost = this.ingredients.consumeForSale(order.items.map(item => ({ productIdentifier: item.product.identifier, quantity: item.quantity })));
+    this.accounting.recordPayment({ orderIdentifier: String(identifier), source: 'manual', amount: order.total, paymentMethod, paidAt: Date.now(), ingredientCost });
+  }
+
+  submit(details: AdminOrderDetails, total: number, discount: { code: string; amount: number } | null = null, paymentMethod: AccountingPaymentMethod | null = null): void {
     const identifier = this.orders().length + 1;
-    this.orders.update(orders => [...orders, { identifier, details: { ...details }, items: this.items().map(item => ({ ...item, selections: item.selections.map(selection => ({ ...selection })) })), total, createdAt: Date.now(), discount }]);
+    const createdAt = Date.now();
+    this.orders.update(orders => [...orders, { identifier, details: { ...details }, items: this.items().map(item => ({ ...item, selections: item.selections.map(selection => ({ ...selection })) })), total, createdAt, discount, paymentMethod }]);
+    if (paymentMethod) {
+      const ingredientCost = this.ingredients.consumeForSale(this.items().map(item => ({ productIdentifier: item.product.identifier, quantity: item.quantity })));
+      this.accounting.recordPayment({ orderIdentifier: String(identifier), source: 'manual', amount: total, paymentMethod, paidAt: createdAt, ingredientCost });
+    }
     this.items.set([]);
     this.appliedDiscountCode.set('');
   }

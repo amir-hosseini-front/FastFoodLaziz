@@ -16,11 +16,14 @@
 
 ## کد منبع
 
+- `src/app/admin-accounting/`: مدیریت مالی در مسیر `/admin/accounting` با ثبت موقت هزینه و درآمد متفرقه، خرید مواد و دستور تهیه در `ingredient-management/`؛ داده‌ها در سرویس‌های `admin-accounting.service.ts` و `admin-ingredients.service.ts` فقط در حافظه نگهداری می‌شوند و به سرور متصل نیستند. مواد، خریدها و دستورهای کاملاً نمونه در `src/app/api/admin-ingredients-mock.ts` تعریف شده‌اند.
+
 - `src/app/product-details/`: صفحهٔ انتخاب گزینه‌های فعال محصول، توضیحات و تعداد؛ سبد و قیمت‌های نمونه در سرویس منو نگهداری می‌شوند.
 
 - `src/app/admin-dashboard/`: داشبورد واکنش‌گرای مدیریت رستوران در مسیر `/admin`؛ منو، سربرگ‌ها، آمار، غذاهای پرفروش، نمودار، سفارش‌ها و پیمایش موبایل کامپوننت‌های جداگانه دارند. داده‌های نمونه از `src/app/api/admin-dashboard.service.ts` دریافت می‌شوند و به سرور متصل نیستند.
 - `src/app/admin-categories/`: صفحهٔ مدیریت دسته‌بندی در مسیر `/admin/categories` با جدول و فرم جداگانه؛ `src/app/api/admin-categories.service.ts` داده‌های ماک و تغییرات موقت در حافظه را نگه می‌دارد.
 - `src/app/admin-selection-groups/`: مدیریت گروه‌های انتخاب در مسیر `/admin/selection-groups` با فرم و جدول مستقل؛ `src/app/api/admin-selection-groups.service.ts` داده‌های ماک و تغییرات موقت را نگه می‌دارد.
+- `src/app/admin-extra-items/`: مدیریت مخلفات اضافه در مسیر `/admin/extra-items` با امکان اختصاص هر مورد به چند محصول؛ `src/app/api/admin-extra-items.service.ts` داده‌های ماک و ارتباط‌ها را موقتاً در حافظه نگه می‌دارد.
 - `src/app/admin-products/`: فهرست و فرم محصولات در مسیر `/admin/products`، با استفاده از دسته‌بندی‌ها و گروه‌های انتخاب ماک؛ `src/app/api/admin-products.service.ts` محصولات و ارتباط‌های موقت آن‌ها را در حافظه نگه می‌دارد.
 - `src/app/admin-new-order/`: صفحهٔ ثبت سفارش در مسیر `/admin/new-order`، شامل فهرست محصولات، انتخاب گزینه‌ها و سبد سفارش؛ `src/app/api/admin-new-order.service.ts` سبد و سفارش‌های نمونه را فقط در حافظه نگه می‌دارد و به سرور ارسال نمی‌کند.
 - `src/app/admin-kitchen/`: نمایشگر آشپزخانه در مسیر `/admin/kitchen` با کارت و ستون‌های وضعیت مجزا؛ `src/app/api/admin-kitchen.service.ts` داده‌های ماک و سفارش‌های ثبت‌شده در حافظه را نمایش می‌دهد و وضعیت‌ها موقت‌اند.

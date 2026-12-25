@@ -8,6 +8,7 @@ import { OrderSuccessComponent } from './order-success/order-success.component';
 import { AdminDashboardComponent } from './admin-dashboard/admin-dashboard.component';
 import { AdminCategoriesComponent } from './admin-categories/admin-categories.component';
 import { AdminSelectionGroupsComponent } from './admin-selection-groups/admin-selection-groups.component';
+import { AdminExtraItemsComponent } from './admin-extra-items/admin-extra-items.component';
 import { AdminProductsComponent } from './admin-products/admin-products.component';
 import { AdminNewOrderComponent } from './admin-new-order/admin-new-order.component';
 import { AdminKitchenComponent } from './admin-kitchen/admin-kitchen.component';
@@ -15,6 +16,7 @@ import { AdminOrdersComponent } from './admin-orders/admin-orders.component';
 import { AdminCustomersComponent } from './admin-customers/admin-customers.component';
 import { AdminDiscountsComponent } from './admin-discounts/admin-discounts.component';
 import { AdminReportsComponent } from './admin-reports/admin-reports.component';
+import { AdminAccountingComponent } from './admin-accounting/admin-accounting.component';
 import { AdminSettingsComponent } from './admin-settings/admin-settings.component';
 import { AdminRolesComponent } from './admin-roles/admin-roles.component';
 import { ProductDetailsComponent } from './product-details/product-details.component';
@@ -23,6 +25,7 @@ export const routes: Routes = [
   { path: 'admin', component: AdminDashboardComponent },
   { path: 'admin/categories', component: AdminCategoriesComponent },
   { path: 'admin/selection-groups', component: AdminSelectionGroupsComponent },
+  { path: 'admin/extra-items', component: AdminExtraItemsComponent },
   { path: 'admin/products', component: AdminProductsComponent },
   { path: 'admin/new-order', component: AdminNewOrderComponent },
   { path: 'admin/kitchen', component: AdminKitchenComponent },
@@ -30,6 +33,7 @@ export const routes: Routes = [
   { path: 'admin/customers', component: AdminCustomersComponent },
   { path: 'admin/discounts', component: AdminDiscountsComponent },
   { path: 'admin/reports', component: AdminReportsComponent },
+  { path: 'admin/accounting', component: AdminAccountingComponent },
   { path: 'admin/settings', component: AdminSettingsComponent },
   { path: 'admin/roles', component: AdminRolesComponent },
   { path: '', component: MenuComponent, data: { page: 'home' } },
