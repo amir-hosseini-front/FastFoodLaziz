@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { AdminProduct } from '../api/admin-products.service';
 import { AdminSelectionGroupsService } from '../api/admin-selection-groups.service';
+import { AdminExtraItemsService } from '../api/admin-extra-items.service';
 import { AdminNewOrderService, OrderSelection } from '../api/admin-new-order.service';
 import { AdminDiscountsService } from '../api/admin-discounts.service';
 import { AdminIconsComponent } from '../admin-dashboard/admin-icons/admin-icons.component';
@@ -21,6 +22,7 @@ export class AdminNewOrderComponent {
   readonly cart = inject(AdminNewOrderService);
   readonly discounts = inject(AdminDiscountsService);
   readonly groupsService = inject(AdminSelectionGroupsService);
+  readonly extraItems = inject(AdminExtraItemsService);
   menuOpen = false;
   cartOpen = false;
   selectedProduct: AdminProduct | null = null;
@@ -32,7 +34,7 @@ export class AdminNewOrderComponent {
 
   chooseProduct(product: AdminProduct): void {
     const hasGroups = this.groupsService.groups().some(group => group.active && product.selectionGroupIdentifiers.includes(group.identifier));
-    if (hasGroups) this.selectedProduct = product;
+    if (hasGroups || this.extraItems.groupForProduct(product.identifier)) this.selectedProduct = product;
     else this.cart.add(product, []);
   }
 

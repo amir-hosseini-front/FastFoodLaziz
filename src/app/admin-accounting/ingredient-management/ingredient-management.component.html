@@ -1,0 +1,55 @@
+<section class="management" dir="rtl">
+  <div class="heading"><div><h2>{{ section === 'ingredients' ? 'مواد اولیه' : section === 'purchases' ? 'خرید مواد' : 'دستور تهیه' }}</h2><p>مواد را تعریف کنید، خریدها را ثبت کنید و برای هر محصول دستور تهیه بسازید.</p></div></div>
+  <div class="grid" [class.purchase-layout]="section === 'purchases' || section === 'ingredients'">
+    <section class="card" [hidden]="section !== 'ingredients'">
+      <h3>۱. تعریف ماده اولیه</h3>
+      <p>برای مواد وزنی واحد گرم و برای مواد شمارشی واحد عدد را انتخاب کنید.</p>
+      <form (ngSubmit)="addIngredient()">
+        <label for="ingredient-name">نام ماده</label><input id="ingredient-name" name="ingredientName" [(ngModel)]="ingredientName" placeholder="مثلاً پنیر پیتزا">
+        <label for="ingredient-unit">واحد مصرف</label><select id="ingredient-unit" name="ingredientUnit" [(ngModel)]="ingredientUnit"><option value="gram">گرم</option><option value="piece">عدد</option></select>
+        @if (ingredientError) { <p class="error" role="alert">{{ ingredientError }}</p> }
+        <button type="submit">افزودن ماده</button>
+      </form>
+    </section>
+    <aside class="card list-panel" [hidden]="section !== 'ingredients'">
+      <h3>مواد اولیه ثبت‌شده</h3>
+      <div class="purchase-table-wrap"><table class="purchase-table"><thead><tr><th>نام ماده</th><th>واحد مصرف</th><th>موجودی</th><th>میانگین قیمت هر واحد</th></tr></thead><tbody>@for (item of inventory.ingredients(); track item.identifier) { <tr><td>{{ item.name }}</td><td>{{ item.unit === 'gram' ? 'گرم' : 'عدد' }}</td><td>{{ formatNumber(item.quantity) }} {{ item.unit === 'gram' ? 'گرم' : 'عدد' }}</td><td>{{ item.averageCost === null ? 'نامشخص' : formatNumber(item.averageCost) + ' تومان' }}</td></tr> } @empty { <tr><td colspan="4" class="empty-table">هنوز ماده‌ای تعریف نشده است.</td></tr> }</tbody></table></div>
+    </aside>
+    <section class="card" [hidden]="section !== 'purchases'">
+      <h3>۲. ثبت خرید مواد</h3>
+      <p>مبلغ کل خرید را وارد کنید؛ این خرید به هزینه‌ها نیز اضافه می‌شود.</p>
+      <form (ngSubmit)="savePurchase()">
+        <label for="purchase-ingredient">ماده اولیه</label><select id="purchase-ingredient" name="purchaseIngredient" [ngModel]="purchaseIngredient" (ngModelChange)="changePurchaseIngredient($event)"><option [ngValue]="0">انتخاب ماده</option>@for (item of inventory.ingredients(); track item.identifier) { <option [ngValue]="item.identifier">{{ item.name }}</option> }</select>
+        <label for="purchase-quantity">مقدار خرید</label><div class="inline"><input id="purchase-quantity" name="purchaseQuantity" type="number" min="0" step="any" [(ngModel)]="purchaseQuantity"><select name="purchaseUnit" aria-label="واحد خرید" [(ngModel)]="purchaseUnit">@if (selectedPurchaseIngredient?.unit === 'piece') { <option value="piece">عدد</option> } @else { <option value="gram">گرم</option><option value="kilogram">کیلوگرم</option> }</select></div>
+        <label for="purchase-amount">مبلغ کل (تومان)</label><input id="purchase-amount" name="purchaseAmount" type="number" min="1" step="1" [(ngModel)]="purchaseAmount">
+        <label for="purchase-date">تاریخ شمسی</label><input id="purchase-date" name="purchaseDate" dir="ltr" [(ngModel)]="purchaseDate" placeholder="۱۴۰۵/۰۱/۰۱">
+        <label for="purchase-description">توضیحات (اختیاری)</label><input id="purchase-description" name="purchaseDescription" [(ngModel)]="purchaseDescription">
+        @if (purchaseError) { <p class="error" role="alert">{{ purchaseError }}</p> } @if (purchaseSuccess) { <p class="success" role="status">{{ purchaseSuccess }}</p> }
+        <button type="submit">ثبت خرید</button>
+      </form>
+    </section>
+    <aside class="card list-panel" [hidden]="section !== 'purchases'">
+      <h3>خریدهای ثبت‌شده</h3>
+      <div class="purchase-table-wrap"><table class="purchase-table"><thead><tr><th>ماده اولیه</th><th>مقدار خرید</th><th>مبلغ کل</th><th>تاریخ</th><th>توضیحات</th></tr></thead><tbody>@for (purchase of inventory.purchases(); track $index) { <tr><td>{{ ingredient(purchase.ingredientIdentifier)?.name }}</td><td>{{ formatNumber(purchase.quantity) }} {{ ingredient(purchase.ingredientIdentifier)?.unit === 'gram' ? 'گرم' : 'عدد' }}</td><td>{{ formatNumber(purchase.amount) }} تومان</td><td><span dir="ltr">{{ formatPersianDate(purchase.date) }}</span></td><td>{{ purchase.description || '—' }}</td></tr> } @empty { <tr><td colspan="5" class="empty-table">هنوز خریدی ثبت نشده است.</td></tr> }</tbody></table></div>
+    </aside>
+    <section class="card recipe" [hidden]="section !== 'recipes'">
+      <h3>۳. دستور تهیه و سود محصول</h3>
+      <p>مقدار مواد را برای یک عدد محصول وارد کنید.</p>
+      <label for="recipe-product">محصول</label><select id="recipe-product" [ngModel]="selectedProduct" (ngModelChange)="changeProduct($event)"><option [ngValue]="0">انتخاب محصول</option>@for (product of products.products(); track product.identifier) { <option [ngValue]="product.identifier">{{ product.title }}</option> }</select>
+      <div class="inline recipe-inputs"><select aria-label="ماده دستور تهیه" [(ngModel)]="selectedIngredient"><option [ngValue]="0">انتخاب ماده</option>@for (item of inventory.ingredients(); track item.identifier) { <option [ngValue]="item.identifier">{{ item.name }} ({{ item.unit === 'gram' ? 'گرم' : 'عدد' }})</option> }</select><input type="number" min="0" step="any" aria-label="مقدار مصرف برای یک محصول" placeholder="مقدار مصرف" [(ngModel)]="recipeQuantity"><button type="button" class="light-button" (click)="addRecipeItem()">افزودن</button></div>
+      <div class="list">@for (item of recipeItems; track item.ingredientIdentifier) { <div class="row recipe-row"><strong>{{ ingredient(item.ingredientIdentifier)?.name }}</strong><span>{{ formatNumber(item.quantity) }} {{ ingredient(item.ingredientIdentifier)?.unit === 'gram' ? 'گرم' : 'عدد' }}</span><button type="button" class="remove-button" (click)="removeRecipeItem(item.ingredientIdentifier)">حذف</button></div> } @empty { <p>ماده‌ای به دستور اضافه نشده است.</p> }</div>
+      @if (recipeError) { <p class="error" role="alert">{{ recipeError }}</p> } @if (recipeSuccess) { <p class="success" role="status">{{ recipeSuccess }}</p> }
+      <button type="button" (click)="saveRecipe()">ذخیره دستور تهیه</button>
+    </section>
+    <aside class="cost" [hidden]="section !== 'recipes'" aria-label="خلاصه بهای محصول">
+      <h3>خلاصه بهای محصول</h3>
+      @if (selectedProduct) {
+        <span>هزینه مواد هر عدد</span>
+        <strong>@if (inventory.recipeCost(selectedProduct); as cost) { {{ formatNumber(cost) }} تومان } @else { نامشخص؛ خرید مواد و دستور را ثبت کنید } </strong>
+        @for (product of products.products(); track product.identifier) { @if (product.identifier === selectedProduct && inventory.recipeCost(selectedProduct) !== null) { <span>سود ناخالص تقریبی هر عدد</span><strong>{{ formatNumber(product.price - inventory.recipeCost(selectedProduct)!) }} تومان</strong> } }
+        <small>محاسبه بر اساس دستور تهیه ذخیره‌شده است.</small>
+      } @else { <span>برای مشاهده هزینه و سود، یک محصول انتخاب کنید.</span> }
+    </aside>
+  </div>
+  <p class="note">مواد، خریدها، مقدارها، قیمت‌ها و دستورهای اولیه صرفاً نمونه‌اند و اطلاعات واقعی رستوران نیستند؛ تاریخ خریدهای نمونه ۱۲ دی ۱۴۰۳ است. قیمت میانگین بر اساس ترتیب ثبت خرید و موجودی فعلی محاسبه می‌شود. هزینه‌های عمومی و تغییرات انتخابی محصول در سود هر عدد لحاظ نمی‌شوند. داده‌ها موقت‌اند و با تازه‌سازی به حالت نمونه بازمی‌گردند.</p>
+</section>

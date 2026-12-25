@@ -5,7 +5,7 @@
   <div class="main-area">
     <app-admin-mobile-header [menuOpen]="menuOpen" (menuToggle)="menuOpen = !menuOpen" />
     <main class="content">
-      <header><h1>گروه‌های انتخاب</h1><p>مدیریت گروه‌های انتخاب و گزینه‌های اضافی محصولات (مانند سایز، نوع نان، مخلفات و...)</p></header>
+      <header><h1>گروه‌های انتخاب</h1><p>مدیریت گروه‌های انتخاب محصولات مانند سایز و نوع نان</p></header>
       <div class="add-row"><button class="add-button" type="button" (click)="openForm()">＋ افزودن گروه</button></div>
       <div class="toolbar"><label class="search"><span>⌕</span><input type="search" placeholder="جستجو در گروه‌ها..." aria-label="جستجو در گروه‌ها" [ngModel]="search()" (ngModelChange)="search.set($event)"></label><label class="status-filter">وضعیت: <select aria-label="فیلتر وضعیت" [ngModel]="status()" (ngModelChange)="status.set($event)"><option value="all">همه وضعیت‌ها</option><option value="active">فعال</option><option value="inactive">غیرفعال</option></select></label></div>
       <app-selection-group-list [groups]="filteredGroups()" (edit)="openForm($event)" (remove)="groupToRemove = $event" />
