@@ -24,10 +24,13 @@ export interface RecipeItem {
 export interface ProductRecipe {
   productIdentifier: number;
   items: RecipeItem[];
+  groupIdentifier?: number;
+  option?: string;
 }
 export interface ProductConsumption {
   productIdentifier: number;
   quantity: number;
+  selections?: readonly { groupIdentifier?: number; option: string }[];
 }
 
 @Injectable({ providedIn: 'root' })
@@ -63,18 +66,18 @@ export class AdminIngredientsService {
     return true;
   }
 
-  saveRecipe(productIdentifier: number, items: RecipeItem[]): boolean {
+  saveRecipe(productIdentifier: number, items: RecipeItem[], groupIdentifier?: number, option?: string): boolean {
     const identifiers = new Set(items.map(item => item.ingredientIdentifier));
-    if (!Number.isSafeInteger(productIdentifier) || productIdentifier <= 0 || !items.length || identifiers.size !== items.length || items.some(item => {
+    if (!Number.isSafeInteger(productIdentifier) || productIdentifier <= 0 || (groupIdentifier !== undefined && (!Number.isSafeInteger(groupIdentifier) || groupIdentifier <= 0 || !option)) || !items.length || identifiers.size !== items.length || items.some(item => {
       const ingredient = this.ingredients().find(entry => entry.identifier === item.ingredientIdentifier);
       return !ingredient || !Number.isFinite(item.quantity) || item.quantity <= 0 || (ingredient.unit === 'piece' && !Number.isInteger(item.quantity));
     })) return false;
-    this.recipes.update(recipes => [...recipes.filter(recipe => recipe.productIdentifier !== productIdentifier), { productIdentifier, items: items.map(item => ({ ...item })) }]);
+    this.recipes.update(recipes => [...recipes.filter(recipe => recipe.productIdentifier !== productIdentifier || (recipe.groupIdentifier === groupIdentifier && recipe.option !== option)), { productIdentifier, groupIdentifier, option, items: items.map(item => ({ ...item })) }]);
     return true;
   }
 
-  recipeCost(productIdentifier: number): number | null {
-    const recipe = this.recipes().find(entry => entry.productIdentifier === productIdentifier);
+  recipeCost(productIdentifier: number, groupIdentifier?: number, option?: string): number | null {
+    const recipe = this.recipes().find(entry => entry.productIdentifier === productIdentifier && entry.groupIdentifier === groupIdentifier && entry.option === option);
     if (!recipe) return null;
     let total = 0;
     for (const item of recipe.items) {
@@ -90,8 +93,11 @@ export class AdminIngredientsService {
     const requirements = new Map<number, number>();
     let totalCost = 0;
     for (const item of items) {
-      const recipe = this.recipes().find(entry => entry.productIdentifier === item.productIdentifier);
-      const cost = this.recipeCost(item.productIdentifier);
+      const productRecipes = this.recipes().filter(entry => entry.productIdentifier === item.productIdentifier);
+      const groupIdentifier = productRecipes.find(entry => entry.groupIdentifier !== undefined)?.groupIdentifier;
+      const option = groupIdentifier === undefined ? undefined : item.selections?.find(selection => selection.groupIdentifier === groupIdentifier)?.option;
+      const recipe = productRecipes.find(entry => entry.groupIdentifier === groupIdentifier && entry.option === option);
+      const cost = this.recipeCost(item.productIdentifier, groupIdentifier, option);
       if (!recipe || cost === null || !Number.isSafeInteger(item.quantity) || item.quantity <= 0) return null;
       totalCost += cost * item.quantity;
       for (const recipeItem of recipe.items) requirements.set(recipeItem.ingredientIdentifier, (requirements.get(recipeItem.ingredientIdentifier) ?? 0) + recipeItem.quantity * item.quantity);

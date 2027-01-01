@@ -20,12 +20,17 @@ import { AdminAccountingComponent } from './admin-accounting/admin-accounting.co
 import { AdminSettingsComponent } from './admin-settings/admin-settings.component';
 import { AdminRolesComponent } from './admin-roles/admin-roles.component';
 import { ProductDetailsComponent } from './product-details/product-details.component';
+import { CustomFoodChoiceComponent } from './custom-food-choice/custom-food-choice.component';
+import { CustomPizzaComponent } from './custom-pizza/custom-pizza.component';
+import { AdminCustomPizzaComponent } from './admin-custom-pizza/admin-custom-pizza.component';
 
 export const routes: Routes = [
   { path: 'admin', component: AdminDashboardComponent },
   { path: 'admin/categories', component: AdminCategoriesComponent },
   { path: 'admin/selection-groups', component: AdminSelectionGroupsComponent },
   { path: 'admin/extra-items', component: AdminExtraItemsComponent },
+  { path: 'admin/custom-pizza', component: AdminCustomPizzaComponent },
+  { path: 'admin/custom-burger', loadComponent: () => import('./admin-custom-burger/admin-custom-burger.component').then(module => module.AdminCustomBurgerComponent) },
   { path: 'admin/products', component: AdminProductsComponent },
   { path: 'admin/new-order', component: AdminNewOrderComponent },
   { path: 'admin/kitchen', component: AdminKitchenComponent },
@@ -38,6 +43,9 @@ export const routes: Routes = [
   { path: 'admin/roles', component: AdminRolesComponent },
   { path: '', component: MenuComponent, data: { page: 'home' } },
   { path: 'menu', component: MenuComponent, data: { page: 'menu' } },
+  { path: 'custom-food', component: CustomFoodChoiceComponent },
+  { path: 'custom-food/pizza', component: CustomPizzaComponent },
+  { path: 'custom-food/burger', loadComponent: () => import('./custom-burger/custom-burger.component').then(module => module.CustomBurgerComponent) },
   { path: 'products/:identifier', component: ProductDetailsComponent },
   { path: 'extras', component: MenuComponent, data: { page: 'extras' } },
   { path: 'authentication', component: AuthenticationComponent },

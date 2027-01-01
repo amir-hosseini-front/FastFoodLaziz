@@ -1,7 +1,8 @@
 import { Component, EventEmitter, HostListener, Input, Output } from '@angular/core';
 import { MenuCategory } from '../../api/menu.service';
+import { RouterLink } from '@angular/router';
 
-@Component({ selector: 'app-home-categories', templateUrl: './home-categories.component.html', styleUrl: './home-categories.component.css' })
+@Component({ selector: 'app-home-categories', imports: [RouterLink], templateUrl: './home-categories.component.html', styleUrl: './home-categories.component.css' })
 export class HomeCategoriesComponent {
   @Input({ required: true }) categories: MenuCategory[] = [];
   @Input() selectedCategory = 'all';

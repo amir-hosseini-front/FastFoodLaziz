@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { CommonModule, Location } from '@angular/common';
 import { Component, HostListener, inject } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MenuProduct, MenuService } from '../api/menu.service';
@@ -15,6 +15,8 @@ export class MenuComponent {
   readonly menu = inject(MenuService);
   readonly route = inject(ActivatedRoute);
   readonly router = inject(Router);
+  private readonly location = inject(Location);
+  private readonly hasPreviousPage = !!this.router.getCurrentNavigation()?.previousNavigation;
   selectedCategory = 'all';
   searchTerm = '';
   private scrollContainer: HTMLElement | null = null;
@@ -65,6 +67,13 @@ export class MenuComponent {
   selectCategory(identifier: string): void {
     this.selectedCategory = identifier;
     this.searchTerm = '';
+  }
+  openCategory(identifier: string): void {
+    this.router.navigate(['/menu'], { queryParams: { category: identifier } });
+  }
+  goBack(): void {
+    if (this.hasPreviousPage) this.location.back();
+    else this.router.navigate(['/']);
   }
   constructor() { this.route.queryParams.subscribe(parameters => { this.selectedCategory = this.page === 'extras' ? 'all' : parameters['category'] ?? 'all'; }); }
   updateSearch(event: Event): void { this.searchTerm = (event.target as HTMLInputElement).value; }

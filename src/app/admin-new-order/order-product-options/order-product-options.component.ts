@@ -37,6 +37,6 @@ export class OrderProductOptionsComponent {
   get valid(): boolean { return this.groups.every(group => !group.required || (this.selected[group.identifier]?.length ?? 0) > 0); }
   get total(): number { return this.product.price + this.selections.reduce((total, selection) => total + selection.price, 0); }
   get selections(): OrderSelection[] {
-    return this.groups.flatMap(group => (this.selected[group.identifier] ?? []).map(index => ({ group: group.title, option: group.options[index].title, price: group.options[index].price })));
+    return this.groups.flatMap(group => (this.selected[group.identifier] ?? []).map(index => ({ groupIdentifier: group.identifier, group: group.title, option: group.options[index].title, price: group.options[index].price })));
   }
 }

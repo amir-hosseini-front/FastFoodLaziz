@@ -21,7 +21,7 @@ export class MenuService {
   readonly cartItems = signal<CartItem[]>([]);
   readonly checkoutDraft: { receiptMethod: 'delivery' | 'takeaway' | 'dine-in'; discountInput: string; appliedDiscountCode: string } = { receiptMethod: 'delivery', discountInput: '', appliedDiscountCode: '' };
   get categories(): MenuCategory[] { return this.visibleCategories(); }
-  get products(): MenuProduct[] { return this.visibleProducts(); }
+  get products(): MenuProduct[] { return [...this.visibleProducts(), { identifier: 'custom-pizza', category: 'custom', title: 'پیتزای دلخواه', description: 'پیتزا با مواد انتخابی شما', price: 0, image: '🍕' }, { identifier: 'custom-burger', category: 'custom', title: 'برگر دلخواه', description: 'برگر با مواد انتخابی شما', price: 0, image: '🍔' }]; }
   groupsForProduct(identifier: string): SelectionGroup[] {
     const product = this.catalog.products().find(item => String(item.identifier) === identifier);
     if (!product) return [];

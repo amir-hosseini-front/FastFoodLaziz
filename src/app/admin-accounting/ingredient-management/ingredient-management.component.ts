@@ -2,6 +2,7 @@ import { Component, Input, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AdminIngredientsService, IngredientUnit, RecipeItem } from '../../api/admin-ingredients.service';
 import { AdminProductsService } from '../../api/admin-products.service';
+import { AdminSelectionGroupsService } from '../../api/admin-selection-groups.service';
 import { formatPersianDate, parsePersianDate } from '../persian-date';
 
 @Component({
@@ -14,6 +15,7 @@ export class IngredientManagementComponent implements OnInit {
   @Input() section: 'ingredients' | 'purchases' | 'recipes' = 'ingredients';
   readonly inventory = inject(AdminIngredientsService);
   readonly products = inject(AdminProductsService);
+  readonly selectionGroups = inject(AdminSelectionGroupsService);
   readonly formatPersianDate = formatPersianDate;
   ingredientName = '';
   ingredientUnit: IngredientUnit = 'gram';
@@ -27,6 +29,8 @@ export class IngredientManagementComponent implements OnInit {
   purchaseError = '';
   purchaseSuccess = '';
   selectedProduct = 0;
+  selectedGroup = 0;
+  selectedOption = '';
   selectedIngredient = 0;
   recipeQuantity: number | null = null;
   recipeItems: RecipeItem[] = [];
@@ -75,7 +79,31 @@ export class IngredientManagementComponent implements OnInit {
 
   changeProduct(identifier: number): void {
     this.selectedProduct = Number(identifier);
-    this.recipeItems = (this.inventory.recipes().find(recipe => recipe.productIdentifier === this.selectedProduct)?.items ?? []).map(item => ({ ...item }));
+    const recipe = this.inventory.recipes().find(entry => entry.productIdentifier === this.selectedProduct);
+    this.selectedGroup = recipe?.groupIdentifier ?? 0;
+    this.selectedOption = recipe?.option ?? '';
+    this.loadRecipe();
+  }
+
+  get availableGroups() {
+    const product = this.products.products().find(entry => entry.identifier === this.selectedProduct);
+    return this.selectionGroups.groups().filter(group => product?.selectionGroupIdentifiers.includes(group.identifier) && group.selectionType === 'single' && group.required);
+  }
+
+  get selectedSelectionGroup() {
+    return this.availableGroups.find(group => group.identifier === Number(this.selectedGroup));
+  }
+
+  changeGroup(identifier: number): void {
+    this.selectedGroup = Number(identifier);
+    this.selectedOption = '';
+    this.loadRecipe();
+  }
+
+  loadRecipe(): void {
+    const groupIdentifier = this.selectedGroup || undefined;
+    const option = groupIdentifier ? this.selectedOption : undefined;
+    this.recipeItems = (this.inventory.recipes().find(recipe => recipe.productIdentifier === this.selectedProduct && recipe.groupIdentifier === groupIdentifier && recipe.option === option)?.items ?? []).map(item => ({ ...item }));
     this.recipeError = '';
     this.recipeSuccess = '';
   }
@@ -94,7 +122,7 @@ export class IngredientManagementComponent implements OnInit {
   }
 
   saveRecipe(): void {
-    if (!this.products.products().some(product => product.identifier === this.selectedProduct) || !this.inventory.saveRecipe(this.selectedProduct, this.recipeItems)) {
+    if (!this.products.products().some(product => product.identifier === this.selectedProduct) || (this.selectedGroup && !this.selectedSelectionGroup?.options.some(option => option.title === this.selectedOption)) || !this.inventory.saveRecipe(this.selectedProduct, this.recipeItems, this.selectedGroup || undefined, this.selectedGroup ? this.selectedOption : undefined)) {
       this.recipeError = 'محصول و حداقل یک مادهٔ معتبر را انتخاب کنید.';
       return;
     }

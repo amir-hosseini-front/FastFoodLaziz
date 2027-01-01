@@ -1,0 +1,351 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+  background: #f3effa;
+  color: #171717;
+}
+.pizza-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: auto;
+  background: #faf6f3;
+  overflow: hidden;
+  box-shadow: 0 0 40px #54423418;
+}
+.pizza-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 76px;
+  padding: 12px 17px;
+  background: linear-gradient(110deg, #fa8109, #f45112);
+  color: #fff;
+}
+.pizza-header h1 {
+  flex: 1;
+  margin: 0;
+  text-align: center;
+  font-size: clamp(16px, 4.4vw, 21px);
+  font-weight: 800;
+  white-space: nowrap;
+}
+.header-action {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 36px;
+  color: #fff;
+  text-decoration: none;
+}
+.header-action svg,
+.chef-icon {
+  width: 29px;
+  height: 29px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.chef-icon {
+  width: 35px;
+  height: 35px;
+  flex: none;
+}
+.cart {
+  position: relative;
+}
+.cart app-cart-icon {
+  width: 30px;
+  height: 30px;
+}
+.cart span {
+  position: absolute;
+  top: -4px;
+  right: -5px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  color: #f36a0b;
+  font-size: 10px;
+  font-weight: 800;
+}
+.pizza-picture {
+  flex: none;
+  width: 100%;
+  aspect-ratio: 426/315;
+  background-image: url("/custom-pizza-reference.png");
+  background-size: 317.14% auto;
+  background-position: 100% 17.8%;
+  background-repeat: no-repeat;
+}
+.pizza-picture.cheese {
+  background-position: 50% 17.8%;
+}
+.pizza-picture.toppings {
+  background-position: 0 17.8%;
+}
+.ingredients {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  margin-top: -3px;
+  padding: 25px 16px 32px;
+  border-radius: 20px 20px 0 0;
+  background: #faf6f3;
+}
+.ingredient-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.amount-note { margin: 0 0 10px; color: #776d66; font-size: 12px; }
+.ingredient {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  min-height: 155px;
+  padding: 5px 7px 8px;
+  border: 2px solid #e4e1df;
+  border-radius: 17px;
+  background: #faf7f5;
+  box-shadow: 0 2px 2px #00000012;
+}
+.ingredient.selected {
+  border-color: #ff7900;
+  background: #fff8f3;
+}
+.ingredient-image {
+  width: 100%;
+  height: 65px;
+  background-image: url("/custom-pizza-reference.png");
+  background-repeat: no-repeat;
+  background-size: 1125% auto;
+}
+.ingredient-image.dough {
+  background-position: 25% 52.3%;
+}
+.ingredient-image.cheese {
+  background-position: 14% 52.3%;
+}
+.ingredient-image.mushroom {
+  background-position: 2.6% 52.3%;
+}
+.ingredient-image.pepper {
+  background-position: 25% 71%;
+}
+.ingredient-image.olive {
+  background-position: 14% 71%;
+}
+.ingredient-image.pepperoni {
+  background-position: 2.6% 71%;
+}
+.ingredient h2 {
+  margin: 0;
+  font-size: clamp(14px, 4vw, 19px);
+  font-weight: 800;
+  line-height: 1.5;
+}
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: auto;
+}
+.stepper button {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  border: 1.5px solid #ffd09b;
+  border-radius: 50%;
+  background: #fff9f3;
+  color: #f56610;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+}
+.stepper button:disabled {
+  border-color: #dedbd9;
+  color: #aaa;
+  background: #faf9f8;
+}
+.stepper span {
+  font-size: clamp(11px, 3vw, 14px);
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}
+.pizza-footer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 16px max(22px, env(safe-area-inset-bottom));
+  border-radius: 20px 20px 0 0;
+  background: #fffaf7;
+  box-shadow: 0 -2px 8px #0000000a;
+}
+.total {
+  flex: 1;
+  min-width: 0;
+  padding-left: 10px;
+  border-left: 1px solid #e8dfda;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.total span {
+  display: block;
+}
+.total strong {
+  font-size: clamp(20px, 5.5vw, 26px);
+  font-weight: 900;
+}
+.add-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  flex: 1.2;
+  min-height: 56px;
+  padding: 8px;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(#ff8200, #ed5100);
+  color: white;
+  font-size: clamp(15px, 4.5vw, 20px);
+  font-weight: 800;
+  white-space: nowrap;
+}
+.add-button app-cart-icon {
+  width: 28px;
+  height: 28px;
+}
+@media (max-width: 350px) {
+  .pizza-header {
+    padding-inline: 10px;
+    gap: 5px;
+  }
+  .ingredients {
+    padding: 18px 10px 24px;
+  }
+  .ingredient-grid {
+    gap: 6px;
+  }
+  .ingredient {
+    padding-inline: 5px;
+  }
+  .stepper button {
+    width: 22px;
+    height: 22px;
+  }
+  .pizza-footer {
+    gap: 10px;
+    padding-inline: 10px;
+  }
+}
+
+.pizza-picture {
+  position: relative;
+  background-position: 99.7% 17.8%;
+}
+.pizza-picture.cheese {
+  background-position: 50.6% 17.8%;
+}
+.pizza-picture.toppings {
+  background-position: 1.5% 17.8%;
+}
+.ingredient {
+  overflow: hidden;
+}
+.ingredient-image {
+  flex: none;
+  width: auto;
+  height: 65px;
+  aspect-ratio: 1;
+  background-image: url("/custom-pizza-ingredients.png");
+  background-size: 300% 200%;
+  mix-blend-mode: multiply;
+}
+.ingredient-image.mushroom,
+.pizza-topping.mushroom {
+  background-position: 0 0;
+}
+.ingredient-image.cheese {
+  background-position: 50% 0;
+}
+.ingredient-image.dough {
+  background-position: 100% 0;
+}
+.ingredient-image.pepperoni,
+.pizza-topping.pepperoni {
+  background-position: 0 100%;
+}
+.ingredient-image.olive,
+.pizza-topping.olive {
+  background-position: 50% 100%;
+}
+.ingredient-image.pepper,
+.pizza-topping.pepper {
+  background-position: 100% 100%;
+}
+.topping-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url("/custom-pizza-reference.png") 1.5% 17.8% / 317.14% auto
+    no-repeat;
+}
+.topping-layer.olive {
+  mask-image:
+    radial-gradient(
+      ellipse 3.3% 4.4% at 31.5% 30.2%,
+      #000 85%,
+      transparent 100%
+    ),
+    radial-gradient(ellipse 3.3% 4.4% at 60% 21.6%, #000 85%, transparent 100%),
+    radial-gradient(ellipse 3.3% 4.4% at 71.8% 41%, #000 85%, transparent 100%),
+    radial-gradient(
+      ellipse 3.3% 4.4% at 43.4% 43.5%,
+      #000 85%,
+      transparent 100%
+    ),
+    radial-gradient(ellipse 3.3% 4.4% at 29.6% 62%, #000 85%, transparent 100%),
+    radial-gradient(ellipse 3.3% 4.4% at 46.2% 61%, #000 85%, transparent 100%),
+    radial-gradient(ellipse 3.3% 4.4% at 69.5% 67%, #000 85%, transparent 100%),
+    radial-gradient(ellipse 3.3% 4.4% at 52% 74.3%, #000 85%, transparent 100%);
+}
+.topping-layer.mushroom {
+  mask-image:
+    radial-gradient(ellipse 6% 7.8% at 66% 30%, #000 85%, transparent 100%),
+    radial-gradient(ellipse 6% 7.8% at 37.5% 56%, #000 85%, transparent 100%),
+    radial-gradient(ellipse 6% 7.8% at 61.5% 62%, #000 85%, transparent 100%);
+}
+.topping-layer.pepper {
+  mask-image:
+    radial-gradient(ellipse 6.5% 9% at 39% 29%, #000 80%, transparent 100%),
+    radial-gradient(ellipse 6% 8% at 53% 35%, #000 80%, transparent 100%),
+    radial-gradient(ellipse 5% 7% at 64% 41%, #000 80%, transparent 100%),
+    radial-gradient(ellipse 6% 5% at 28% 54%, #000 80%, transparent 100%),
+    radial-gradient(ellipse 5.5% 6% at 40% 52%, #000 80%, transparent 100%),
+    radial-gradient(ellipse 5.5% 8% at 51% 62%, #000 80%, transparent 100%),
+    radial-gradient(ellipse 7% 9% at 59% 74%, #000 80%, transparent 100%);
+}
+.topping-layer.pepperoni {
+  mask-image:
+    radial-gradient(ellipse 7% 9% at 49% 24%, #000 88%, transparent 100%),
+    radial-gradient(ellipse 7% 9% at 32% 43%, #000 88%, transparent 100%),
+    radial-gradient(ellipse 7% 9% at 56% 46%, #000 88%, transparent 100%),
+    radial-gradient(ellipse 7% 9% at 70% 54%, #000 88%, transparent 100%),
+    radial-gradient(ellipse 7% 9% at 40% 72%, #000 88%, transparent 100%);
+}
