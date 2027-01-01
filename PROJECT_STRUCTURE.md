@@ -19,6 +19,11 @@
 - `src/app/admin-accounting/`: مدیریت مالی در مسیر `/admin/accounting` با ثبت موقت هزینه و درآمد متفرقه، خرید مواد و دستور تهیه در `ingredient-management/`؛ داده‌ها در سرویس‌های `admin-accounting.service.ts` و `admin-ingredients.service.ts` فقط در حافظه نگهداری می‌شوند و به سرور متصل نیستند. مواد، خریدها و دستورهای کاملاً نمونه در `src/app/api/admin-ingredients-mock.ts` تعریف شده‌اند.
 
 - `src/app/product-details/`: صفحهٔ انتخاب گزینه‌های فعال محصول، توضیحات و تعداد؛ سبد و قیمت‌های نمونه در سرویس منو نگهداری می‌شوند.
+- `src/app/custom-food-choice/`: صفحهٔ انتخاب پیتزا یا برگر دلخواه در مسیر `/custom-food`.
+- `src/app/custom-pizza/`: صفحهٔ ساخت پیتزای دلخواه در مسیر `/custom-food/pizza`؛ مواد، مقدار هر واحد و قیمت‌های نمونه از `src/app/api/custom-pizza.service.ts` دریافت و به سبد موقت اضافه می‌شوند. خمیر دقیقاً یک عدد است. تصویر مرجع، تصاویر مواد و قطعات پیش‌نمایش به‌ترتیب در `public/custom-pizza-reference.png`، `public/custom-pizza-ingredients.png` و `public/custom-pizza-toppings.png` قرار دارند.
+- `src/app/admin-custom-pizza/`: مدیریت قیمت، مقدار هر واحد و وضعیت مواد پیتزای دلخواه در مسیر `/admin/custom-pizza`؛ تغییرات از طریق سرویس مشترک فقط در حافظه نگهداری می‌شوند.
+- `src/app/custom-burger/`: ساخت برگر دلخواه در مسیر `/custom-food/burger` با مواد و قیمت‌های نمونهٔ سرویس `src/app/api/custom-burger.service.ts`، پیش‌نمایش لایه‌ای و سبد موقت؛ تصاویر مواد و لایه‌ها در `public/custom-burger-*.png` قرار دارند.
+- `src/app/admin-custom-burger/`: مدیریت قیمت، مقدار هر واحد و وضعیت مواد برگر دلخواه در مسیر `/admin/custom-burger`؛ تغییرات موقت و در حافظه‌اند.
 
 - `src/app/admin-dashboard/`: داشبورد واکنش‌گرای مدیریت رستوران در مسیر `/admin`؛ منو، سربرگ‌ها، آمار، غذاهای پرفروش، نمودار، سفارش‌ها و پیمایش موبایل کامپوننت‌های جداگانه دارند. داده‌های نمونه از `src/app/api/admin-dashboard.service.ts` دریافت می‌شوند و به سرور متصل نیستند.
 - `src/app/admin-categories/`: صفحهٔ مدیریت دسته‌بندی در مسیر `/admin/categories` با جدول و فرم جداگانه؛ `src/app/api/admin-categories.service.ts` داده‌های ماک و تغییرات موقت در حافظه را نگه می‌دارد.
@@ -52,6 +57,9 @@
 - `src/app/order-history/`: فهرست سفارش‌های جاری و گذشته و صفحهٔ جزئیات و پیگیری نمونه؛ `src/app/api/order-history.service.ts` سفارش‌های نمونه و سفارش‌های آزمایشی هر شماره را مدیریت می‌کند. سفارش‌های آزمایشی در مرورگر ذخیره می‌شوند و به رستوران ارسال نمی‌شوند. ارسال پیام پشتیبانی و تاریخچهٔ واقعی سفارش‌ها به سرور نیاز دارند.
 - `public/food-burger.png`: تصویر تولیدشدهٔ همبرگر برای بنر و محصولات.
 - `public/home-hero-food.png`، `public/food-burger-warm.png`، `public/food-pepperoni.png` و `public/food-fries.png`: تصاویر تولیدشدهٔ بنر خانه و محصولات نمونهٔ مشتری.
+- `public/build-your-own-banner.png`: تصویر ارسالی بنر غذای دلخواه در صفحهٔ خانه و بنر چرخشی که به صفحهٔ انتخاب غذا پیوند دارد.
+- `public/category-*.png`: تصاویر مرجع و نسخه‌های شفاف پنج دسته‌بندی نمونه در صفحهٔ خانه.
+- `public/custom-food-choice-reference.png`: تصویر مرجع ارسالی برای کارت‌های انتخاب پیتزا و برگر دلخواه.
 - `public/splash-food.png`: تصویر تولیدشدهٔ همبرگر و سیب‌زمینی برای پس‌زمینهٔ اسپلش.
 - `public/food-salad.jpg`: عکس سالاد اثر Ella Olsson، از Wikimedia Commons با مجوز CC BY 2.0؛ اطلاعات منبع و مجوز در `public/food-image-credits.md` آمده است.
 - `public/logo-mark.svg`: نشان همبرگر برند که در صفحه‌های برنامه استفاده می‌شود.

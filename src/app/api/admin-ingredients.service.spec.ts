@@ -25,8 +25,16 @@ describe('مواد اولیه و بهای تمام‌شده', () => {
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({});
     const sampleIngredients = TestBed.inject(AdminIngredientsService);
-    for (const identifier of [1, 2, 3, 4, 5, 6, 7]) {
+    for (const identifier of [1, 2, 3, 6, 7]) {
       expect(sampleIngredients.recipeCost(identifier)).not.toBeNull();
+    }
+    for (const identifier of [4, 5]) {
+      const smallCost = sampleIngredients.recipeCost(identifier, 1, 'کوچک')!;
+      const mediumCost = sampleIngredients.recipeCost(identifier, 1, 'متوسط')!;
+      const largeCost = sampleIngredients.recipeCost(identifier, 1, 'بزرگ')!;
+      expect(smallCost).toBeGreaterThan(0);
+      expect(mediumCost).toBeGreaterThan(smallCost);
+      expect(largeCost).toBeGreaterThan(mediumCost);
     }
   });
 
@@ -57,5 +65,18 @@ describe('مواد اولیه و بهای تمام‌شده', () => {
     ingredients.saveRecipe(1, [{ ingredientIdentifier: 1, quantity: 100 }]);
     expect(ingredients.consumeForSale([{ productIdentifier: 1, quantity: 1 }])).toBeNull();
     expect(ingredients.ingredients()[0].quantity).toBe(50);
+  });
+
+  it('دستور سایز انتخاب‌شده را در پرداخت اعمال می‌کند و سایز فاقد دستور را نامشخص می‌گذارد', () => {
+    ingredients.addPurchase({ ingredientIdentifier: 1, quantity: 1000, amount: 300000, date: '2026-12-25', description: '' });
+    ingredients.saveRecipe(1, [{ ingredientIdentifier: 1, quantity: 100 }], 1, 'کوچک');
+    ingredients.saveRecipe(1, [{ ingredientIdentifier: 1, quantity: 200 }], 1, 'بزرگ');
+    const product = { identifier: 1, title: 'پیتزا', categoryIdentifier: 1, price: 100000, description: '', active: true, image: '', selectionGroupIdentifiers: [1] };
+    orders.add(product, [{ groupIdentifier: 1, group: 'سایز', option: 'بزرگ', price: 0 }]);
+    orders.submit({ orderType: 'takeaway', customer: '', phone: '', address: '' }, 100000, null, 'cash');
+    expect(accounting.sales()[0].ingredientCost).toBe(60000);
+    expect(ingredients.ingredients()[0].quantity).toBe(800);
+    expect(ingredients.consumeForSale([{ productIdentifier: 1, quantity: 1, selections: [{ groupIdentifier: 1, option: 'متوسط' }] }])).toBeNull();
+    expect(ingredients.ingredients()[0].quantity).toBe(800);
   });
 });

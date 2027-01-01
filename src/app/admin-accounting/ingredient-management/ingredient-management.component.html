@@ -36,6 +36,10 @@
       <h3>۳. دستور تهیه و سود محصول</h3>
       <p>مقدار مواد را برای یک عدد محصول وارد کنید.</p>
       <label for="recipe-product">محصول</label><select id="recipe-product" [ngModel]="selectedProduct" (ngModelChange)="changeProduct($event)"><option [ngValue]="0">انتخاب محصول</option>@for (product of products.products(); track product.identifier) { <option [ngValue]="product.identifier">{{ product.title }}</option> }</select>
+      @if (availableGroups.length) {
+        <label for="recipe-group">گروه مؤثر بر مواد</label><select id="recipe-group" [ngModel]="selectedGroup" (ngModelChange)="changeGroup($event)"><option [ngValue]="0">دستور مشترک برای همه گزینه‌ها</option>@for (group of availableGroups; track group.identifier) { <option [ngValue]="group.identifier">{{ group.title }}</option> }</select>
+        @if (selectedGroup) { <label for="recipe-option">گزینه</label><select id="recipe-option" [(ngModel)]="selectedOption" (ngModelChange)="loadRecipe()"><option value="">انتخاب گزینه</option>@for (option of selectedSelectionGroup?.options ?? []; track option.title) { <option [value]="option.title">{{ option.title }}</option> }</select><p>برای هر گزینه دستور جداگانه ثبت کنید؛ گزینه بدون دستور هزینه و مصرف نامشخص دارد.</p> }
+      }
       <div class="inline recipe-inputs"><select aria-label="ماده دستور تهیه" [(ngModel)]="selectedIngredient"><option [ngValue]="0">انتخاب ماده</option>@for (item of inventory.ingredients(); track item.identifier) { <option [ngValue]="item.identifier">{{ item.name }} ({{ item.unit === 'gram' ? 'گرم' : 'عدد' }})</option> }</select><input type="number" min="0" step="any" aria-label="مقدار مصرف برای یک محصول" placeholder="مقدار مصرف" [(ngModel)]="recipeQuantity"><button type="button" class="light-button" (click)="addRecipeItem()">افزودن</button></div>
       <div class="list">@for (item of recipeItems; track item.ingredientIdentifier) { <div class="row recipe-row"><strong>{{ ingredient(item.ingredientIdentifier)?.name }}</strong><span>{{ formatNumber(item.quantity) }} {{ ingredient(item.ingredientIdentifier)?.unit === 'gram' ? 'گرم' : 'عدد' }}</span><button type="button" class="remove-button" (click)="removeRecipeItem(item.ingredientIdentifier)">حذف</button></div> } @empty { <p>ماده‌ای به دستور اضافه نشده است.</p> }</div>
       @if (recipeError) { <p class="error" role="alert">{{ recipeError }}</p> } @if (recipeSuccess) { <p class="success" role="status">{{ recipeSuccess }}</p> }
@@ -45,8 +49,8 @@
       <h3>خلاصه بهای محصول</h3>
       @if (selectedProduct) {
         <span>هزینه مواد هر عدد</span>
-        <strong>@if (inventory.recipeCost(selectedProduct); as cost) { {{ formatNumber(cost) }} تومان } @else { نامشخص؛ خرید مواد و دستور را ثبت کنید } </strong>
-        @for (product of products.products(); track product.identifier) { @if (product.identifier === selectedProduct && inventory.recipeCost(selectedProduct) !== null) { <span>سود ناخالص تقریبی هر عدد</span><strong>{{ formatNumber(product.price - inventory.recipeCost(selectedProduct)!) }} تومان</strong> } }
+        <strong>@if (inventory.recipeCost(selectedProduct, selectedGroup || undefined, selectedGroup ? selectedOption : undefined); as cost) { {{ formatNumber(cost) }} تومان } @else { نامشخص؛ خرید مواد و دستور را ثبت کنید } </strong>
+        @for (product of products.products(); track product.identifier) { @if (product.identifier === selectedProduct && inventory.recipeCost(selectedProduct, selectedGroup || undefined, selectedGroup ? selectedOption : undefined) !== null) { <span>سود ناخالص تقریبی هر عدد (با قیمت پایه)</span><strong>{{ formatNumber(product.price - inventory.recipeCost(selectedProduct, selectedGroup || undefined, selectedGroup ? selectedOption : undefined)!) }} تومان</strong> } }
         <small>محاسبه بر اساس دستور تهیه ذخیره‌شده است.</small>
       } @else { <span>برای مشاهده هزینه و سود، یک محصول انتخاب کنید.</span> }
     </aside>

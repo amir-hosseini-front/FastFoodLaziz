@@ -1,0 +1,18 @@
+<div class="admin-shell" dir="rtl">
+  <app-admin-icons />
+  @if (menuOpen) { <button class="menu-backdrop" type="button" aria-label="بستن منو" (click)="menuOpen = false"></button> }
+  <app-admin-sidebar [menuOpen]="menuOpen" />
+  <div class="main-area"><app-admin-mobile-header [menuOpen]="menuOpen" (menuToggle)="menuOpen = !menuOpen" /><main class="content">
+    <header><h1>مدیریت برگر دلخواه</h1><p>قیمت، مقدار و وضعیت مواد قابل انتخاب را تنظیم کنید.</p></header>
+    <div class="table-wrapper"><table><thead><tr><th>ماده</th><th>مقدار هر واحد</th><th>قیمت هر واحد</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody>
+      @for (ingredient of customBurger.ingredients(); track ingredient.identifier) { <tr><td><strong>{{ ingredient.title }}</strong>@if (ingredient.minimum) { <span class="required"> اجباری</span> }</td><td>{{ formatNumber(ingredient.unitAmount) }} {{ ingredient.unitLabel }}</td><td>{{ formatNumber(ingredient.price) }} تومان</td><td><span class="status" [class.inactive]="!ingredient.active">{{ ingredient.active ? 'فعال' : 'غیرفعال' }}</span></td><td><button class="edit" type="button" (click)="edit(ingredient)">ویرایش</button></td></tr> }
+    </tbody></table></div>
+    @if (savedMessage) { <p class="saved" role="status">{{ savedMessage }}</p> }
+    <p class="mock-note">قیمت‌ها و مقدار هر واحد نمونه‌اند و تغییرات فقط تا بازنشانی صفحه در حافظه باقی می‌مانند.</p>
+  </main></div>
+  @if (editingIngredient; as ingredient) {
+    <div class="drawer-backdrop" (click)="editingIngredient = null"></div><section class="drawer" role="dialog" aria-modal="true" aria-labelledby="burger-ingredient-title"><header><h2 id="burger-ingredient-title">ویرایش {{ ingredient.title }}</h2><button class="close" type="button" aria-label="بستن" (click)="editingIngredient = null">×</button></header>
+      <form (ngSubmit)="save()"><div class="fields"><label for="burger-price">قیمت هر واحد (تومان)</label><input id="burger-price" name="price" type="number" min="0" step="1" required [(ngModel)]="price"><label for="burger-amount">مقدار هر واحد ({{ ingredient.unitLabel }})</label><input id="burger-amount" name="unitAmount" type="number" min="1" step="1" required [(ngModel)]="unitAmount" [disabled]="ingredient.unitLabel === 'عدد'"><label class="check"><input name="active" type="checkbox" [(ngModel)]="active" [disabled]="ingredient.minimum > 0"> نمایش در برگر دلخواه</label>@if (ingredient.minimum) { <p class="hint">این ماده اجباری است و نمی‌توان آن را غیرفعال کرد.</p> } @if (error) { <p class="error" role="alert">{{ error }}</p> }</div><footer><button class="primary" type="submit">ذخیره تغییرات</button></footer></form>
+    </section>
+  }
+</div>

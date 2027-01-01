@@ -1,0 +1,34 @@
+<div class="admin-shell" dir="rtl">
+  <app-admin-icons />
+  @if (menuOpen) { <button class="menu-backdrop" type="button" aria-label="بستن منو" (click)="menuOpen = false"></button> }
+  <app-admin-sidebar [menuOpen]="menuOpen" />
+  <div class="main-area">
+    <app-admin-mobile-header [menuOpen]="menuOpen" (menuToggle)="menuOpen = !menuOpen" />
+    <main class="content">
+      <header><h1>مدیریت پیتزای دلخواه</h1><p>قیمت و وضعیت مواد قابل انتخاب برای مشتریان را تنظیم کنید.</p></header>
+      <div class="table-wrapper"><table>
+        <thead><tr><th>ماده</th><th>مقدار هر واحد</th><th>قیمت هر واحد</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+        <tbody>@for (ingredient of customPizza.ingredients(); track ingredient.identifier) {
+          <tr><td><strong>{{ ingredient.title }}</strong>@if (ingredient.minimum) { <span class="required"> اجباری</span> }</td><td>{{ formatPrice(ingredient.unitAmount) }} {{ ingredient.unitLabel }}</td><td>{{ formatPrice(ingredient.price) }} تومان</td><td><span class="status" [class.inactive]="!ingredient.active">{{ ingredient.active ? 'فعال' : 'غیرفعال' }}</span></td><td><button class="edit" type="button" (click)="edit(ingredient)">ویرایش</button></td></tr>
+        }</tbody>
+      </table></div>
+      @if (savedMessage) { <p class="saved" role="status">{{ savedMessage }}</p> }
+      <p class="mock-note">قیمت‌ها و مقدار هر واحد نمونه‌اند و تغییرات فقط تا بازنشانی صفحه در حافظه باقی می‌مانند.</p>
+    </main>
+  </div>
+  @if (editingIngredient; as ingredient) {
+    <div class="drawer-backdrop" (click)="editingIngredient = null"></div>
+    <section class="drawer" role="dialog" aria-modal="true" aria-labelledby="ingredient-form-title">
+      <header><h2 id="ingredient-form-title">ویرایش {{ ingredient.title }}</h2><button class="close" type="button" aria-label="بستن" (click)="editingIngredient = null">×</button></header>
+      <form (ngSubmit)="save()">
+        <div class="fields"><label for="ingredient-price">قیمت هر واحد (تومان)</label><input id="ingredient-price" name="price" type="number" min="0" step="1" required [(ngModel)]="price">
+          <label for="ingredient-amount">مقدار هر واحد ({{ ingredient.unitLabel }})</label><input id="ingredient-amount" name="unitAmount" type="number" min="1" step="1" required [(ngModel)]="unitAmount" [disabled]="ingredient.identifier === 'dough'">
+          <label class="check"><input name="active" type="checkbox" [(ngModel)]="active" [disabled]="ingredient.minimum > 0"> نمایش در پیتزای دلخواه</label>
+          @if (ingredient.minimum) { <p class="hint">خمیر پایهٔ پیتزاست و نمی‌توان آن را غیرفعال کرد.</p> }
+          @if (error) { <p class="error" role="alert">{{ error }}</p> }
+        </div>
+        <footer><button class="primary" type="submit">ذخیره تغییرات</button></footer>
+      </form>
+    </section>
+  }
+</div>

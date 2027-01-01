@@ -1,1 +1,11 @@
-<section class="hero"><div class="copy"><h1>به لذیذ<br>خوش اومدی!</h1><p>منوی متنوع برگر، پیتزا<br>و مخلفات خوشمزه</p><a routerLink="/menu">مشاهده منو <span aria-hidden="true">‹</span></a></div></section>
+<section class="banner-carousel" aria-label="بنرهای صفحه اصلی">
+  @if (activeBanner() === 0) {
+    <div class="hero"><div class="copy"><h1>برگرهای خاص<br>لذیذ</h1><p>با مواد تازه و باکیفیت</p><a routerLink="/menu">مشاهده منو <span aria-hidden="true">‹</span></a></div></div>
+  } @else {
+    <a class="hero custom-hero" routerLink="/custom-food" aria-label="غذای خودتو بساز؛ انتخاب پیتزا یا برگر دلخواه"><span class="custom-banner"><img src="/build-your-own-banner.png" alt=""></span></a>
+  }
+  <div class="banner-controls" aria-label="انتخاب بنر">
+    <button type="button" [class.active]="activeBanner() === 0" [attr.aria-pressed]="activeBanner() === 0" aria-label="بنر خوش‌آمدگویی" (click)="activeBanner.set(0)"></button>
+    <button type="button" [class.active]="activeBanner() === 1" [attr.aria-pressed]="activeBanner() === 1" aria-label="بنر غذای دلخواه" (click)="activeBanner.set(1)"></button>
+  </div>
+</section>

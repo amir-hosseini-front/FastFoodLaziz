@@ -3,7 +3,7 @@ import { AdminProduct } from './admin-products.service';
 import { AccountingPaymentMethod, AdminAccountingService } from './admin-accounting.service';
 import { AdminIngredientsService } from './admin-ingredients.service';
 
-export interface OrderSelection { group: string; option: string; price: number; }
+export interface OrderSelection { group: string; option: string; price: number; groupIdentifier?: number; }
 export interface AdminOrderItem { identifier: number; product: AdminProduct; selections: OrderSelection[]; quantity: number; }
 export interface AdminOrderDetails { orderType: 'dine-in' | 'takeaway' | 'delivery'; customer: string; phone: string; address: string; }
 export interface MockAdminOrder { identifier: number; details: AdminOrderDetails; items: AdminOrderItem[]; total: number; createdAt: number; discount: { code: string; amount: number } | null; paymentMethod?: AccountingPaymentMethod | null; }
@@ -44,7 +44,7 @@ export class AdminNewOrderService {
     const order = this.orders().find(entry => entry.identifier === identifier);
     if (!order || order.paymentMethod) return;
     this.orders.update(orders => orders.map(entry => entry.identifier === identifier ? { ...entry, paymentMethod } : entry));
-    const ingredientCost = this.ingredients.consumeForSale(order.items.map(item => ({ productIdentifier: item.product.identifier, quantity: item.quantity })));
+    const ingredientCost = this.ingredients.consumeForSale(order.items.map(item => ({ productIdentifier: item.product.identifier, quantity: item.quantity, selections: item.selections })));
     this.accounting.recordPayment({ orderIdentifier: String(identifier), source: 'manual', amount: order.total, paymentMethod, paidAt: Date.now(), ingredientCost });
   }
 
@@ -53,7 +53,7 @@ export class AdminNewOrderService {
     const createdAt = Date.now();
     this.orders.update(orders => [...orders, { identifier, details: { ...details }, items: this.items().map(item => ({ ...item, selections: item.selections.map(selection => ({ ...selection })) })), total, createdAt, discount, paymentMethod }]);
     if (paymentMethod) {
-      const ingredientCost = this.ingredients.consumeForSale(this.items().map(item => ({ productIdentifier: item.product.identifier, quantity: item.quantity })));
+      const ingredientCost = this.ingredients.consumeForSale(this.items().map(item => ({ productIdentifier: item.product.identifier, quantity: item.quantity, selections: item.selections })));
       this.accounting.recordPayment({ orderIdentifier: String(identifier), source: 'manual', amount: total, paymentMethod, paidAt: createdAt, ingredientCost });
     }
     this.items.set([]);

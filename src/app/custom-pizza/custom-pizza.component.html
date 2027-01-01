@@ -1,0 +1,94 @@
+<main class="pizza-page" dir="rtl">
+  <header class="pizza-header">
+    <svg class="chef-icon" viewBox="0 0 32 32" aria-hidden="true">
+      <path
+        d="M9 20a6 6 0 0 1-1-11 7 7 0 0 1 12-2 6 6 0 1 1 4 13v5H9v-5ZM9 25c0 2 3 3 7 3s8-1 8-3"
+      />
+    </svg>
+    <h1>پیتزا دلخواه خود را بسازید</h1>
+    <a
+      class="header-action cart"
+      routerLink="/order-review"
+      aria-label="سبد خرید"
+      ><app-cart-icon /><span>{{ formatNumber(menu.totalCount) }}</span></a
+    >
+    <a class="header-action back" routerLink="/custom-food" aria-label="بازگشت"
+      ><svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m15 5-7 7 7 7" /></svg
+    ></a>
+  </header>
+
+  <div
+    class="pizza-picture"
+    [class.cheese]="pizzaState === 'cheese'"
+    [class.toppings]="pizzaState === 'toppings'"
+    role="img"
+    aria-label="پیش‌نمایش پیتزا با مواد انتخاب‌شده"
+  >
+    @for (ingredient of ingredients; track ingredient.identifier) {
+      @if (
+        ingredient.identifier !== "dough" &&
+        ingredient.identifier !== "cheese" &&
+        quantity(ingredient) > 0 &&
+        pizzaState !== "toppings"
+      ) {
+        <div
+          [class]="'topping-layer ' + ingredient.identifier"
+          aria-hidden="true"
+        ></div>
+      }
+    }
+  </div>
+
+  <section class="ingredients" aria-label="انتخاب مواد پیتزا">
+    <p class="amount-note">مقدارهای دلخواه خود را انتخاب کنبد.</p>
+    <div class="ingredient-grid">
+      @for (ingredient of ingredients; track ingredient.identifier) {
+        <article class="ingredient" [class.selected]="quantity(ingredient) > 0">
+          <div
+            class="ingredient-image"
+            [class]="'ingredient-image ' + ingredient.identifier"
+            aria-hidden="true"
+          ></div>
+          <h2>{{ ingredient.title }}</h2>
+          <div class="stepper" dir="ltr">
+            <button
+              type="button"
+              (click)="changeQuantity(ingredient, -1)"
+              [disabled]="quantity(ingredient) <= ingredient.minimum"
+              [attr.aria-label]="'کم کردن ' + ingredient.title"
+            >
+              −
+            </button>
+            <span dir="rtl" aria-live="polite"
+              >{{ formatNumber(ingredient.unitAmount * quantity(ingredient)) }}
+              {{ ingredient.unitLabel }}</span
+            >
+            <button
+              type="button"
+              (click)="changeQuantity(ingredient, 1)"
+              [disabled]="
+                ingredient.identifier === 'dough' || quantity(ingredient) >= 9
+              "
+              [attr.aria-label]="'افزودن ' + ingredient.title"
+            >
+              +
+            </button>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <footer class="pizza-footer">
+    <div class="total">
+      <span>قیمت نهایی:</span>
+      <div>
+        <strong>{{ formatNumber(total) }}</strong> تومان
+      </div>
+    </div>
+    <button class="add-button" type="button" (click)="addToCart()">
+      <app-cart-icon /> افزودن به سبد
+    </button>
+  </footer>
+</main>

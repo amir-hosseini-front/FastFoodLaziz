@@ -8,6 +8,8 @@ export const adminNavigation = [
       { title: 'فهرست محصولات', path: '/admin/products' },
       { title: 'گروه‌های انتخاب', path: '/admin/selection-groups' },
       { title: 'مخلفات اضافه', path: '/admin/extra-items' },
+      { title: 'پیتزای دلخواه', path: '/admin/custom-pizza' },
+      { title: 'برگر دلخواه', path: '/admin/custom-burger' },
     ],
   },
   { title: 'سفارش‌ها', icon: 'clipboard', path: '/admin/orders' },

@@ -1,0 +1,22 @@
+<div class="choice-page" [class.has-cart]="menu.totalCount > 0" dir="rtl">
+  <app-home-header />
+  <main class="choice-content">
+    <section class="introduction">
+      <span class="spark spark-right" aria-hidden="true">✳</span>
+      <span class="spark spark-left" aria-hidden="true">✳</span>
+      <h1>چی دوست داری بسازی؟</h1>
+      <p>غذای دلخواهتو انتخاب کن و قدم‌به‌قدم<br>با مواد موردعلاقه‌ات بساز.</p>
+    </section>
+
+    <section class="food-options" aria-label="انتخاب غذای دلخواه">
+      <button type="button" class="food-card pizza-card" (click)="openPizza()">
+        <span class="visually-hidden">انتخاب پیتزای دلخواه؛ خمیر، سس، پنیر و تاپینگ‌ها رو خودت انتخاب کن.</span>
+      </button>
+      <button type="button" class="food-card burger-card" (click)="openBurger()">
+        <span class="visually-hidden">انتخاب برگر دلخواه؛ نوع گوشت، نان، پنیر و مخلفات دلخواهت رو انتخاب کن.</span>
+      </button>
+    </section>
+
+  </main>
+  <app-home-navigation activePage="none" [count]="menu.totalCount" [total]="menu.totalPrice" (openCart)="openCart()" />
+</div>

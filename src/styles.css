@@ -7,6 +7,8 @@
 * { box-sizing: border-box; }
 html { background: #f3effa; }
 body { margin: 0; color: #211443; font-family: Vazirmatn, Tahoma, Arial, sans-serif; }
+.home-shell .home-content{padding:0 15px}.home-shell .build-food-banner{display:block;margin-top:18px;overflow:hidden;border-radius:24px}.home-shell .build-food-banner img{display:block;width:100%;height:auto}.home-shell .popular-heading{align-items:center;margin:20px 2px 12px}.home-shell .popular-heading h2{font-size:20px;color:#30201b}.home-shell .popular-heading a{color:#e85b08;font-size:12px;font-weight:800}.home-shell .popular-heading a span{font-size:23px;line-height:0;vertical-align:middle}.home-shell .product-list{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:0 0 8px}.home-shell .product-list::-webkit-scrollbar{display:none}.home-shell .product-list app-home-product-card{flex:0 0 39%;min-width:150px}
+.home-shell .popular-heading a{display:inline-flex;align-items:center;gap:2px}.home-shell .popular-heading a svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 button, input, select, textarea { font: inherit; }
 button { cursor: pointer; }
 button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #ff9a1f; outline-offset: 3px; }
